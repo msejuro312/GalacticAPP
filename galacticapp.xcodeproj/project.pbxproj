@@ -34,6 +34,9 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Models/.gitkeep,
+				Repositories/.gitkeep,
+				Services/.gitkeep,
 			);
 			target = 65DAC5E430B7484500973051 /* galacticapp */;
 		};
