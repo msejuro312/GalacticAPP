@@ -5,9 +5,25 @@
 //  Created by Manuel on 25/11/26.
 //
 
-import UIkit
+import UIKit
 
 class PerfilViewController: UIViewController {
+    
+    
+    @IBOutlet weak var imgPerfil: UIImageView!
+    
+    
+    @IBOutlet weak var txtNombre: UITextField!
+    
+    
+    @IBOutlet weak var txtCorreo: UITextField!
+    
+    
+    
+    @IBOutlet weak var txtTelefono: UITextField!
+    
+    
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -16,6 +32,14 @@ class PerfilViewController: UIViewController {
 
 
     }
+    
+    @IBAction func btnGuardarCambios(_ sender: Any) {
+    }
+    
+    
+    @IBAction func btnCerrarSesion(_ sender: Any) {
+    }
+    
 
 //MARK: Validar datos de usuario
 

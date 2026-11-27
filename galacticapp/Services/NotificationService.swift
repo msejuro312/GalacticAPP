@@ -1,4 +1,4 @@
-import UIkit}
+import UIKit
 import UserNotifications
 
 class NotificationService {
@@ -8,8 +8,8 @@ class NotificationService {
      func solicitarPermiso() {
 
         UNUserNotificationCenter.current()
-        .requestAuthorization(options: [.alert, .sound, .badge]) {
-          permitido, error in 
+        .requestAuthorization(options: [.alert,.sound,.badge]) {
+          permitido, error in
 
           if let error = error {
             print("Error al solicitar permiso: \(error.localizedDescription)")

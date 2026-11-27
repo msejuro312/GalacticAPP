@@ -5,7 +5,7 @@
 //  Created by Manuel on 25/11/26.
 //
 
-import UIkit
+import UIKit
 
 class NotificacionesViewController: UIViewController {
 
