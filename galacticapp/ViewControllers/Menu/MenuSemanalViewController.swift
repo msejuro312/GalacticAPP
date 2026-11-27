@@ -5,4 +5,12 @@
 //  Created by Manuel on 25/11/26.
 //
 
-import Foundation
+import UIKit
+
+final class MenuSemanalViewController: UIViewController {
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Menú semanal"
+    }
+}

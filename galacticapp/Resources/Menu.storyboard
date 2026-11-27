@@ -1,25 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17150" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17122"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Menu Semanal View Controller-->
         <scene sceneID="s0d-6b-0kx">
             <objects>
-                <viewController id="Y6W-OH-hqX" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MenuSemanalViewController" id="Y6W-OH-hqX" customClass="MenuSemanalViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DA8-8t-w9O" userLabel="headerView">
+                                <rect key="frame" x="20" y="134" width="353" height="88"/>
+                                <subviews>
+                                    <imageView opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Cy9-VP-xy4" userLabel="logoImageView">
+                                        <rect key="frame" x="0.0" y="16" width="56" height="56"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="cOw-jD-eK6"/>
+                                            <constraint firstAttribute="width" constant="56" id="zzc-Go-bhf"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Menú semanal" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jkk-re-FUi" userLabel="titleLabel">
+                                        <rect key="frame" x="68" y="8" width="285" height="21"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="Jkk-re-FUi" secondAttribute="trailing" id="44Y-lc-aXA"/>
+                                    <constraint firstItem="Cy9-VP-xy4" firstAttribute="leading" secondItem="DA8-8t-w9O" secondAttribute="leading" id="7Nr-jf-A6N"/>
+                                    <constraint firstItem="Jkk-re-FUi" firstAttribute="top" secondItem="DA8-8t-w9O" secondAttribute="top" constant="8" id="GbC-77-6km"/>
+                                    <constraint firstItem="Cy9-VP-xy4" firstAttribute="centerY" secondItem="DA8-8t-w9O" secondAttribute="centerY" id="WeP-X4-vLY"/>
+                                    <constraint firstItem="Jkk-re-FUi" firstAttribute="leading" secondItem="Cy9-VP-xy4" secondAttribute="trailing" constant="12" id="auv-Rx-8QA"/>
+                                    <constraint firstAttribute="height" constant="88" id="b6M-BK-4Iy"/>
+                                </constraints>
+                            </view>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DA8-8t-w9O" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="16" id="CEz-vb-D4O"/>
+                            <constraint firstItem="DA8-8t-w9O" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="WXt-ba-ufk"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="DA8-8t-w9O" secondAttribute="trailing" constant="20" id="bg1-dk-m2s"/>
+                        </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="140" y="131"/>
         </scene>
     </scenes>
     <resources>
