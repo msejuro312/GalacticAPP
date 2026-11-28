@@ -40,7 +40,7 @@ class PerfilViewController: UIViewController {
 
    //MARK: Botón guardar cambios
     
-    @IBAction func btnGuardarCambios(_ sender: Any) {
+    @IBAction func btnGuardarCambios(_ sender: UIButton) {
         
         
         let nombre = txtNombre.text ?? ""
@@ -53,9 +53,31 @@ class PerfilViewController: UIViewController {
             telefono: telefono)
     }
     
+    
+    
+    @IBAction func btnNotificaciones(_ sender: UIButton) {
+        
+        
+        let storyboard = UIStoryboard(name: "profile", bundle: nil)
+        
+        let pantalla = storyboard.instantiateViewController(withIdentifier: "Notificaciones")
+        
+        pantalla.modalPresentationStyle = .fullScreen
+        
+        present(pantalla, animated: true)
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
     //MARK: Botón cerrar sesión
     
-    @IBAction func btnCerrarSesion(_ sender: Any) {
+    @IBAction func btnCerrarSesion(_ sender: UIButton) {
         
         let alerta = UIAlertController(
             title: "Cerrar sesión",

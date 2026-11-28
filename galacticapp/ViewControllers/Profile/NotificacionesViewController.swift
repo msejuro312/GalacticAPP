@@ -8,11 +8,35 @@
 import UIKit
 
 class NotificacionesViewController: UIViewController {
+    
+    
+    @IBOutlet weak var switchNotificaciones: UISwitch!
+    
+    
+    
+    @IBOutlet weak var switchPedidos: UISwitch!
+    
+    
+    @IBOutlet weak var switchPromociones: UISwitch!
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         //configuración inicial de la pantalla
+    }
+    
+    
+    
+    @IBAction func btnVolverPerfil(_ sender: UIButton) {
+        dismiss(animated: true)
+        
+        
+        
+        
+        
+        
+        
+        
     }
 
     //MARK: Activar notificaciones
