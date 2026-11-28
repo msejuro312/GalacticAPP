@@ -11,15 +11,8 @@ class PerfilViewController: UIViewController {
     
     
     @IBOutlet weak var imgPerfil: UIImageView!
-    
-    
     @IBOutlet weak var txtNombre: UITextField!
-    
-    
     @IBOutlet weak var txtCorreo: UITextField!
-    
-    
-    
     @IBOutlet weak var txtTelefono: UITextField!
     
     
@@ -27,25 +20,73 @@ class PerfilViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-//configuración inicial de la pantalla 
-
-
+        
+        configurarImagenPerfil()
+            
+        
+        
+        //configuración inicial de la pantalla
+        }
+    
+    //MARK: configurar imagen perfil
+    
+    func configurarImagenPerfil() {
+        imgPerfil.image = UIImage(systemName: "person.crop.circle.fill")
+        imgPerfil.tintColor = .systemGray
+        imgPerfil.contentMode = .scaleAspectFit
+        imgPerfil.clipsToBounds = true
     }
+
+
+   //MARK: Botón guardar cambios
     
     @IBAction func btnGuardarCambios(_ sender: Any) {
+        
+        
+        let nombre = txtNombre.text ?? ""
+        let correo = txtCorreo.text ?? ""
+        let telefono = txtTelefono.text ?? ""
+        
+        guardarPerfil(
+            nombre: nombre,
+            correo: correo,
+            telefono: telefono)
     }
     
+    //MARK: Botón cerrar sesión
     
     @IBAction func btnCerrarSesion(_ sender: Any) {
+        
+        let alerta = UIAlertController(
+            title: "Cerrar sesión",
+            message: "Estás segura de que deseas cerrar sesión",
+            preferredStyle: .alert)
+        
+        alerta.addAction(UIAlertAction(
+            title: "Cancelar",
+            style: .cancel
+        ))
+        
+        alerta.addAction(UIAlertAction(
+            title: "Cerrar sesión",
+            style: .destructive
+        ) { _ in
+            print("Solicitud de cierre de sesión")
+        })
+        
+        present(alerta, animated: true)
+        
     }
+    
+    
+    
     
 
 //MARK: Validar datos de usuario
 
 func validarDatos(nombre: String, correo: String, telefono: String) -> Bool {
 
-    if nombre.trimmingCharacters(in: .whitespaces).isEmpty {
+    if nombre.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
         print("Ingrese su nombre")
         return false
     }
@@ -70,20 +111,48 @@ func validarDatos(nombre: String, correo: String, telefono: String) -> Bool {
   func guardarPerfil(nombre: String, correo: String, telefono: String) {
 
     if validarDatos(nombre: nombre, correo: correo, telefono: telefono) {
+        
+        let alerta = UIAlertController(
+            title: "Datos validados",
+            message: "Tus datos fueron validados correctamente.",
+            preferredStyle: .alert
+        )
+        
+        alerta.addAction(UIAlertAction(title: "Aceptar", style: .default))
+        present(alerta, animated: true)
+        
+        mostrarPerfil(
+            nombre: nombre,
+            correo: correo,
+            telefono: telefono)
 
-        print("Perfil validado correctamente")
-        print("Nombre: \(nombre)")
-        print("Correo: \(correo)")
-        print("Teléfono: \(telefono)")
+    
     } else {
+        
+        let alerta = UIAlertController(
+            title: "Datos incorrectos",
+            message: "Verifica tu nombre, correo y teléfono.",
+            preferredStyle: .alert
+            
+        )
+        
+        alerta.addAction(UIAlertAction(
+            title: "Aceptar",
+            style: .default
+        ))
+        
+        present(alerta, animated: true)
 
-        print("No se pudo guardar el perfil")
+        
     }
   }
 
   // MARK: Mostrar datos del perfil 
 
-  func mostrarPerfil(nombre: String, correo: String, telefono: String) {
+  func mostrarPerfil(
+    nombre: String,
+    correo: String,
+    telefono: String) {
 
     print("DATOS DEL PERFIL")
     print("Nombre: \(nombre)")
