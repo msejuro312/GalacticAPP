@@ -46,6 +46,10 @@ class LoginViewController: UIViewController {
         }
     }
     
+    @IBAction func btnRegistrate(_ sender: UIButton) {
+        performSegue(withIdentifier: "irARegistro", sender: nil)
+    }
+    
     private func mostrarAlerta(titulo: String, mensaje: String) {
         let alerta = UIAlertController(title: titulo, message: mensaje, preferredStyle: .alert)
         alerta.addAction(UIAlertAction(title: "Aceptar", style: .default))

@@ -72,6 +72,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="gray" title="Regístrate"/>
                                 <connections>
+                                    <action selector="btnRegistrate:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="o75-nE-AMQ"/>
                                     <segue destination="fkN-mN-Hmu" kind="show" identifier="irARegistro" id="ZlS-Fy-hed"/>
                                 </connections>
                             </button>
