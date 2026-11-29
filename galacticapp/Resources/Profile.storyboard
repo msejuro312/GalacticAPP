@@ -11,9 +11,9 @@
         <!--Perfil View Controller-->
         <scene sceneID="s0d-6b-0kx">
             <objects>
-                <viewController id="Y6W-OH-hqX" customClass="PerfilViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="PerfilView" id="Y6W-OH-hqX" customClass="PerfilViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="793"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Mi perfil" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YBf-zW-xhS">
@@ -69,6 +69,7 @@
                                 <buttonConfiguration key="configuration" style="gray" title="Notificaciones"/>
                                 <connections>
                                     <action selector="btnNotificaciones:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="tYg-LE-w5t"/>
+                                    <segue destination="SkX-AS-2aN" kind="show" identifier="irANotificacion" id="XeS-tB-3SR"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DDP-Ha-TiK">
@@ -84,6 +85,7 @@
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <navigationItem key="navigationItem" id="W4Q-c3-gAT"/>
                     <connections>
                         <outlet property="imgPerfil" destination="bND-K0-sFG" id="04N-sG-P5X"/>
                         <outlet property="txtCorreo" destination="QyK-Bm-QkI" id="PH4-mm-uqn"/>
@@ -100,7 +102,7 @@
             <objects>
                 <viewController storyboardIdentifier="NotificacionesView" id="SkX-AS-2aN" customClass="NotificacionesViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="pFa-VD-PUv">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Notificaciones" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="B3f-vA-Yrf">
@@ -153,6 +155,7 @@
                                 <buttonConfiguration key="configuration" style="filled" title="Volver al perfil"/>
                                 <connections>
                                     <action selector="btnVolverPerfil:" destination="SkX-AS-2aN" eventType="touchUpInside" id="eLm-GN-pOU"/>
+                                    <segue destination="Y6W-OH-hqX" kind="show" identifier="irAPerfil" id="E6F-1O-8o9"/>
                                 </connections>
                             </button>
                             <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OdP-Bq-hGA">
@@ -163,6 +166,7 @@
                         <viewLayoutGuide key="safeArea" id="5Gy-4M-d2R"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <navigationItem key="navigationItem" id="8Vk-VA-Mx2"/>
                     <connections>
                         <outlet property="switchNotificaciones" destination="pak-gF-uwo" id="c3f-lj-wnh"/>
                         <outlet property="switchPedidos" destination="OdP-Bq-hGA" id="bXS-HD-adg"/>
@@ -171,12 +175,15 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QPH-WK-Rqi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="882" y="130"/>
+            <point key="canvasLocation" x="1065" y="131"/>
         </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="E6F-1O-8o9"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <systemColor name="secondaryLabelColor">
-            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

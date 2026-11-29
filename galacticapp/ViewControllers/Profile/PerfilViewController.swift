@@ -58,13 +58,7 @@ class PerfilViewController: UIViewController {
     @IBAction func btnNotificaciones(_ sender: UIButton) {
         
         
-        let storyboard = UIStoryboard(name: "profile", bundle: nil)
-        
-        let pantalla = storyboard.instantiateViewController(withIdentifier: "Notificaciones")
-        
-        pantalla.modalPresentationStyle = .fullScreen
-        
-        present(pantalla, animated: true)
+      
     }
     
     
