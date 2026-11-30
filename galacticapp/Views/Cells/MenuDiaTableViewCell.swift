@@ -21,9 +21,15 @@ final class MenuDiaTableViewCell:
     
     override func awakeFromNib() {
         super.awakeFromNib()
+
         platosCollectionView.dataSource = self
         platosCollectionView.delegate = self
         platosCollectionView.showsHorizontalScrollIndicator = false
+
+        if let layout = platosCollectionView.collectionViewLayout as? UICollectionViewFlowLayout {
+            layout.estimatedItemSize = .zero
+            layout.itemSize = CGSize(width: 140, height: 100)
+        }
     }
     
     func configurar(con dia: MenuDia) {
