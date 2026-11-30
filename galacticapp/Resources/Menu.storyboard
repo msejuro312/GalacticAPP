@@ -180,6 +180,9 @@
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="DA8-8t-w9O" secondAttribute="trailing" constant="20" id="bg1-dk-m2s"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="tableView" destination="ld5-Yi-5HD" id="SNo-kA-dbm"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

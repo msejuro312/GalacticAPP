@@ -8,9 +8,112 @@
 import UIKit
 
 final class MenuSemanalViewController: UIViewController {
-    
+
+    @IBOutlet weak var tableView: UITableView!
+
+    private let menuService: MenuServicing = MockMenuService()
+    private var dias: [MenuDia] = []
+
+    private let activityIndicator = UIActivityIndicatorView(style: .large)
+    private let estadoLabel = UILabel()
+
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Menú semanal"
+        configurarTabla()
+        configurarEstados()
+        cargarMenu()
+    }
+
+    private func configurarTabla() {
+        tableView.dataSource = self
+        tableView.delegate = self
+        tableView.backgroundColor = .clear
+        tableView.separatorStyle = .none
+        tableView.rowHeight = 190
+    }
+
+    private func configurarEstados() {
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
+        activityIndicator.hidesWhenStopped = true
+        view.addSubview(activityIndicator)
+
+        estadoLabel.translatesAutoresizingMaskIntoConstraints = false
+        estadoLabel.textAlignment = .center
+        estadoLabel.numberOfLines = 0
+        estadoLabel.textColor = .secondaryLabel
+        estadoLabel.isHidden = true
+        view.addSubview(estadoLabel)
+
+        NSLayoutConstraint.activate([
+            activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+
+            estadoLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            estadoLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            estadoLabel.leadingAnchor.constraint(greaterThanOrEqualTo: view.leadingAnchor, constant: 24),
+            estadoLabel.trailingAnchor.constraint(lessThanOrEqualTo: view.trailingAnchor, constant: -24)
+        ])
+    }
+
+    private func cargarMenu() {
+        activityIndicator.startAnimating()
+        estadoLabel.isHidden = true
+
+        menuService.obtenerMenuActual { [weak self] resultado in
+            DispatchQueue.main.async {
+                guard let self else { return }
+
+                self.activityIndicator.stopAnimating()
+
+                switch resultado {
+                case .success(let menu):
+                    self.dias = menu.dias ?? []
+                    self.tableView.reloadData()
+                    self.mostrarEstadoVacioSiHaceFalta()
+
+                case .failure(let error):
+                    self.dias = []
+                    self.tableView.reloadData()
+                    self.estadoLabel.text = error.localizedDescription
+                    self.estadoLabel.isHidden = false
+                }
+            }
+        }
+    }
+
+    private func mostrarEstadoVacioSiHaceFalta() {
+        if dias.isEmpty {
+            estadoLabel.text = "No hay menú disponible para esta semana."
+            estadoLabel.isHidden = false
+        } else {
+            estadoLabel.isHidden = true
+        }
+    }
+}
+
+extension MenuSemanalViewController: UITableViewDataSource, UITableViewDelegate {
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        dias.count
+    }
+
+    func tableView(_ tableView: UITableView,
+                   cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+
+        guard let cell = tableView.dequeueReusableCell(
+            withIdentifier: MenuDiaTableViewCell.reuseIdentifier,
+            for: indexPath
+        ) as? MenuDiaTableViewCell else {
+            return UITableViewCell()
+        }
+
+        let dia = dias[indexPath.row]
+        cell.configurar(con: dia)
+        cell.onPlatoSeleccionado = { plato in
+            print("Plato seleccionado: \(plato.nombre)")
+        }
+
+        return cell
     }
 }

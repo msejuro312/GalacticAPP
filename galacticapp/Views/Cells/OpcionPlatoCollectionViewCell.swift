@@ -16,7 +16,7 @@ final class OpcionPlatoCollectionViewCell: UICollectionViewCell {
     
     override func awakeFromNib(){
         super.awakeFromNib()
-        platoImageView.contentMode = .scaleAspectFill
+        platoImageView.contentMode = .scaleAspectFit
         platoImageView.clipsToBounds = true
     }
     
