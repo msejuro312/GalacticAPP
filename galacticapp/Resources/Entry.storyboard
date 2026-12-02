@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="h8h-mH-RoM">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
@@ -11,19 +11,19 @@
         <!--Login View Controller-->
         <scene sceneID="s0d-6b-0kx">
             <objects>
-                <viewController id="Y6W-OH-hqX" customClass="LoginViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController modalPresentationStyle="fullScreen" id="Y6W-OH-hqX" customClass="LoginViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bienvenido" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cbv-Tb-JIs">
-                                <rect key="frame" x="118.66666666666669" y="349" width="156" height="36"/>
+                                <rect key="frame" x="118.66666666666669" y="290" width="156" height="36"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
                                 <color key="textColor" systemColor="systemBackgroundColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No necesitas comer menos, necesitas comer saludable" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aYi-or-WVd">
-                                <rect key="frame" x="24" y="405" width="345" height="50"/>
+                                <rect key="frame" x="24" y="346" width="345" height="50"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="9HT-7B-Kh5"/>
                                 </constraints>
@@ -32,18 +32,18 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Usuario" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="7jt-T6-YGs">
-                                <rect key="frame" x="20" y="475" width="353" height="34"/>
+                                <rect key="frame" x="20" y="416" width="353" height="34"/>
                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" autocorrectionType="no" textContentType="username"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Clave" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="h1p-4d-KTk">
-                                <rect key="frame" x="20" y="529" width="353" height="34"/>
+                                <rect key="frame" x="20" y="470" width="353" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" returnKeyType="go" secureTextEntry="YES" textContentType="password"/>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Z8u-tJ-hN5">
-                                <rect key="frame" x="20" y="634" width="353" height="35"/>
+                                <rect key="frame" x="20" y="575" width="353" height="35"/>
                                 <color key="backgroundColor" red="0.3838123564" green="0.78026282550000003" blue="0.3972147157" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <color key="tintColor" red="0.3838123564" green="0.78026282550000003" blue="0.3972147157" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <state key="normal" title="Button"/>
@@ -56,19 +56,19 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="DELIVERY SALUDABLE · LIMA" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ykj-sy-k8M">
-                                <rect key="frame" x="82.666666666666686" y="298" width="228" height="21"/>
+                                <rect key="frame" x="82.666666666666686" y="239" width="228" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" red="0.34844002564305437" green="0.62180919647216792" blue="0.09669103602340659" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¿No tienes cuenta?" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jgp-9i-jPk">
-                                <rect key="frame" x="120.00000000000001" y="709" width="153.33333333333337" height="21.666666666666629"/>
+                                <rect key="frame" x="120.00000000000001" y="650" width="153.33333333333337" height="21.666666666666629"/>
                                 <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="18"/>
                                 <color key="textColor" red="0.76680601729999998" green="0.77017021939999997" blue="0.78026282550000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Sqe-n7-Izs">
-                                <rect key="frame" x="20" y="750.66666666666663" width="353" height="35"/>
+                                <rect key="frame" x="20" y="691.66666666666663" width="353" height="35"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="gray" title="Regístrate"/>
                                 <connections>
@@ -77,20 +77,20 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Usuario o clave incorrectos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Yhl-CP-lHI">
-                                <rect key="frame" x="24" y="583" width="345" height="21"/>
+                                <rect key="frame" x="24" y="524" width="345" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" systemColor="systemRedColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Logo_Galactica" translatesAutoresizingMaskIntoConstraints="NO" id="chD-XL-dKr">
-                                <rect key="frame" x="126.66666666666669" y="138" width="140" height="140"/>
+                                <rect key="frame" x="126.66666666666669" y="79" width="140" height="140"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="140" id="9Gl-eN-3fi"/>
                                     <constraint firstAttribute="height" constant="140" id="Tcd-kW-B9l"/>
                                 </constraints>
                             </imageView>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="ntP-fL-Rqf">
-                                <rect key="frame" x="186.66666666666666" y="679" width="20" height="20"/>
+                                <rect key="frame" x="186.66666666666666" y="620" width="20" height="20"/>
                             </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
@@ -126,6 +126,7 @@
                             <constraint firstItem="Jgp-9i-jPk" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="twD-Kh-cYN"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="b6L-AO-9fp"/>
                     <connections>
                         <outlet property="indicador" destination="ntP-fL-Rqf" id="IdE-Fc-u2W"/>
                         <outlet property="txtClave" destination="h1p-4d-KTk" id="cia-nt-Pp1"/>
@@ -295,9 +296,109 @@
             </objects>
             <point key="canvasLocation" x="976" y="131"/>
         </scene>
+        <!--Onboarding View Controller-->
+        <scene sceneID="VWu-EX-QSb">
+            <objects>
+                <viewController id="h8h-mH-RoM" customClass="OnboardingViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="mRq-hy-Qmm">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Come saludable" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HPV-fs-J7i">
+                                <rect key="frame" x="30" y="418" width="333" height="39"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                <color key="textColor" systemColor="systemBackgroundColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Menús semanales pensados para que comas rico y balanceado, sin complicarte" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xeh-al-PIc">
+                                <rect key="frame" x="34" y="471" width="325" height="64.666666666666629"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <color key="textColor" red="0.81927416563034061" green="0.81927416563034061" blue="0.81927416563034061" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NTC-9o-0t8">
+                                <rect key="frame" x="24" y="701.66666666666663" width="345" height="35"/>
+                                <color key="tintColor" red="0.34608622430000002" green="0.71286368609999995" blue="0.35482509849999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Siguiente"/>
+                                <connections>
+                                    <action selector="btnSiguiente:" destination="h8h-mH-RoM" eventType="touchUpInside" id="zad-5c-OSm"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="adU-6d-8Bf">
+                                <rect key="frame" x="301" y="134" width="68" height="35"/>
+                                <color key="tintColor" red="0.74506505727767947" green="0.74506505727767947" blue="0.74506505727767947" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Saltar"/>
+                                <connections>
+                                    <action selector="btnSaltar:" destination="h8h-mH-RoM" eventType="touchUpInside" id="evr-qq-43J"/>
+                                </connections>
+                            </button>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="1Ff-7m-kvy">
+                                <rect key="frame" x="160" y="655.66666666666663" width="73" height="26"/>
+                                <color key="pageIndicatorTintColor" red="0.75593603850000002" green="0.75593603850000002" blue="0.75593603850000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <color key="currentPageIndicatorTintColor" red="0.34608622430000002" green="0.71286368609999995" blue="0.35482509849999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                            </pageControl>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qbc-iy-zZ4">
+                                <rect key="frame" x="111.66666666666669" y="208" width="170" height="170"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="leaf.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="F9h-im-hX5">
+                                        <rect key="frame" x="24.999999999999986" y="26.666666666666664" width="120.00000000000001" height="117.33333333333334"/>
+                                        <color key="tintColor" red="0.36284349580000003" green="0.64751293180000002" blue="0.1006879547" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="120" id="bzU-gO-QIJ"/>
+                                            <constraint firstAttribute="height" constant="120" id="l8a-eb-U2i"/>
+                                        </constraints>
+                                    </imageView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.190479191642448" green="0.059574301368987739" blue="0.19733831167221072" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="170" id="2Aj-ko-XNQ"/>
+                                    <constraint firstItem="F9h-im-hX5" firstAttribute="centerX" secondItem="qbc-iy-zZ4" secondAttribute="centerX" id="NFL-lz-bnL"/>
+                                    <constraint firstAttribute="height" constant="170" id="WAj-wa-hSN"/>
+                                    <constraint firstItem="F9h-im-hX5" firstAttribute="centerY" secondItem="qbc-iy-zZ4" secondAttribute="centerY" id="WiR-Dw-aGL"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="AtT-4T-mdR"/>
+                        <color key="backgroundColor" red="0.18266197153900282" green="0.057129386403238946" blue="0.18923959493637088" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <constraints>
+                            <constraint firstItem="qbc-iy-zZ4" firstAttribute="centerX" secondItem="mRq-hy-Qmm" secondAttribute="centerX" id="Feo-5E-r5K"/>
+                            <constraint firstItem="AtT-4T-mdR" firstAttribute="trailing" secondItem="NTC-9o-0t8" secondAttribute="trailing" constant="24" id="JVR-jF-2cH"/>
+                            <constraint firstItem="AtT-4T-mdR" firstAttribute="trailing" secondItem="HPV-fs-J7i" secondAttribute="trailing" constant="30" id="L74-4H-YzF"/>
+                            <constraint firstItem="AtT-4T-mdR" firstAttribute="trailing" secondItem="xeh-al-PIc" secondAttribute="trailing" constant="34" id="UXw-X3-hma"/>
+                            <constraint firstItem="adU-6d-8Bf" firstAttribute="top" secondItem="AtT-4T-mdR" secondAttribute="top" constant="16" id="XSu-su-qCx"/>
+                            <constraint firstItem="NTC-9o-0t8" firstAttribute="top" secondItem="1Ff-7m-kvy" secondAttribute="bottom" constant="20" id="axE-HM-YtY"/>
+                            <constraint firstItem="1Ff-7m-kvy" firstAttribute="centerX" secondItem="mRq-hy-Qmm" secondAttribute="centerX" id="jcr-2n-wll"/>
+                            <constraint firstItem="NTC-9o-0t8" firstAttribute="leading" secondItem="AtT-4T-mdR" secondAttribute="leading" constant="24" id="kmr-3G-QHW"/>
+                            <constraint firstItem="1Ff-7m-kvy" firstAttribute="top" secondItem="xeh-al-PIc" secondAttribute="bottom" constant="120" id="p9E-HI-H0x"/>
+                            <constraint firstItem="qbc-iy-zZ4" firstAttribute="top" secondItem="AtT-4T-mdR" secondAttribute="top" constant="90" id="rFK-HU-pdg"/>
+                            <constraint firstItem="AtT-4T-mdR" firstAttribute="trailing" secondItem="adU-6d-8Bf" secondAttribute="trailing" constant="24" id="vRr-Cw-Dth"/>
+                            <constraint firstItem="xeh-al-PIc" firstAttribute="leading" secondItem="AtT-4T-mdR" secondAttribute="leading" constant="34" id="wAT-s9-Y88"/>
+                            <constraint firstItem="HPV-fs-J7i" firstAttribute="leading" secondItem="AtT-4T-mdR" secondAttribute="leading" constant="30" id="wGK-ZA-8Er"/>
+                            <constraint firstItem="xeh-al-PIc" firstAttribute="top" secondItem="HPV-fs-J7i" secondAttribute="bottom" constant="14" id="zGq-2t-R7T"/>
+                            <constraint firstItem="HPV-fs-J7i" firstAttribute="top" secondItem="qbc-iy-zZ4" secondAttribute="bottom" constant="40" id="zc5-er-7Zh"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="btnSaltar" destination="adU-6d-8Bf" id="AfQ-ds-NNG"/>
+                        <outlet property="btnSiguiente" destination="NTC-9o-0t8" id="NiB-KI-HI7"/>
+                        <outlet property="imgIcono" destination="F9h-im-hX5" id="U6C-Nd-mDG"/>
+                        <outlet property="lblDescripcion" destination="xeh-al-PIc" id="FDR-iN-sXj"/>
+                        <outlet property="lblTitulo" destination="HPV-fs-J7i" id="2fU-ZW-CbP"/>
+                        <outlet property="pageControl" destination="1Ff-7m-kvy" id="oGs-Oq-Lot"/>
+                        <outlet property="vistaIcono" destination="qbc-iy-zZ4" id="acM-Xm-7rF"/>
+                        <segue destination="Y6W-OH-hqX" kind="show" identifier="irALogin" id="7ox-Fa-5FY"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="g2q-wo-7Mc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-781" y="131"/>
+        </scene>
     </scenes>
     <resources>
         <image name="Logo_Galactica" width="256" height="256"/>
+        <image name="leaf.fill" catalog="system" width="128" height="109"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
