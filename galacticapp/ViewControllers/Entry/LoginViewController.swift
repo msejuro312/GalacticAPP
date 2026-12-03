@@ -28,6 +28,7 @@ class LoginViewController: UIViewController {
         }
         if clave.isEmpty {
             mostrarAlerta(titulo: "Dato faltante", mensaje: "Ingrese su clave")
+            return
         }
         
         sender.isEnabled = false
