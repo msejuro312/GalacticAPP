@@ -42,7 +42,7 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" returnKeyType="go" secureTextEntry="YES" textContentType="password"/>
                             </textField>
-                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Z8u-tJ-hN5">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Z8u-tJ-hN5">
                                 <rect key="frame" x="20" y="575" width="353" height="35"/>
                                 <color key="backgroundColor" red="0.3838123564" green="0.78026282550000003" blue="0.3972147157" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <color key="tintColor" red="0.3838123564" green="0.78026282550000003" blue="0.3972147157" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
@@ -61,13 +61,13 @@
                                 <color key="textColor" red="0.34844002564305437" green="0.62180919647216792" blue="0.09669103602340659" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="¿No tienes cuenta?" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jgp-9i-jPk">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¿No tienes cuenta?" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jgp-9i-jPk">
                                 <rect key="frame" x="120.00000000000001" y="650" width="153.33333333333337" height="21.666666666666629"/>
                                 <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="18"/>
                                 <color key="textColor" red="0.76680601729999998" green="0.77017021939999997" blue="0.78026282550000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Sqe-n7-Izs">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Sqe-n7-Izs">
                                 <rect key="frame" x="20" y="691.66666666666663" width="353" height="35"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="gray" title="Regístrate"/>
@@ -83,7 +83,7 @@
                                     <constraint firstAttribute="height" constant="140" id="Tcd-kW-B9l"/>
                                 </constraints>
                             </imageView>
-                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" ambiguous="YES" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="ntP-fL-Rqf">
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="ntP-fL-Rqf">
                                 <rect key="frame" x="186.66666666666666" y="620" width="20" height="20"/>
                             </activityIndicatorView>
                         </subviews>
@@ -107,6 +107,7 @@
                             <constraint firstItem="ntP-fL-Rqf" firstAttribute="top" secondItem="Z8u-tJ-hN5" secondAttribute="bottom" constant="10" id="Rfv-KY-zTp"/>
                             <constraint firstItem="Z8u-tJ-hN5" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="Rw5-Ew-dma"/>
                             <constraint firstItem="Jgp-9i-jPk" firstAttribute="top" secondItem="Z8u-tJ-hN5" secondAttribute="bottom" constant="40" id="Vk2-ZI-OD6"/>
+                            <constraint firstItem="Z8u-tJ-hN5" firstAttribute="top" secondItem="h1p-4d-KTk" secondAttribute="bottom" constant="71" id="W3K-sG-tY5"/>
                             <constraint firstItem="chD-XL-dKr" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="WLS-rB-btZ"/>
                             <constraint firstItem="Ykj-sy-k8M" firstAttribute="top" secondItem="chD-XL-dKr" secondAttribute="bottom" constant="20" id="jpL-Pl-prb"/>
                             <constraint firstItem="aYi-or-WVd" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="24" id="ldZ-gW-J6B"/>
