@@ -53,4 +53,28 @@ class PedidoLocalRepository {
         context.delete(pedido)
         CoreDataStack.shared.guardar()
     }
+    
+    func guardarDesdeServidor(id: Int, fecha: Date, total: Double, estado: String, detalleJSON: String) {
+        let nuevo = PedidoLocalEntity(context: context)
+        nuevo.id = Int64(id)
+        nuevo.fecha = fecha
+        nuevo.total = total
+        nuevo.total = total
+        nuevo.estado = estado
+        nuevo.detalleJSON = detalleJSON
+        CoreDataStack.shared.guardar()
+    }
+    
+    func eliminarTodos() {
+        let peticion: NSFetchRequest<PedidoLocalEntity> = PedidoLocalEntity.fetchRequest()
+        do {
+            let todos = try context.fetch(peticion)
+            for pedido in todos {
+                context.delete(pedido)
+            }
+            CoreDataStack.shared.guardar()
+        } catch {
+            print("Error al limpiar pedidos: \(error)")
+        }
+    }
 }
