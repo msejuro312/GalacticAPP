@@ -17,8 +17,7 @@ class PerfilViewController: UIViewController {
     
     
     @IBOutlet weak var btnEditar: UIButton!
-    @IBOutlet weak var btnGuardarCambios: UIButton!
-    @IBOutlet weak var btnCancelar: UIButton!
+   
     
     private var nombreOriginal = ""
     private var correoOriginal = ""
@@ -31,7 +30,7 @@ class PerfilViewController: UIViewController {
         configurarPantalla()
         cargarPerfil()
         guardarDatosOriginales()
-        configurarModoEdicion(false)
+       
             
         
         }
@@ -52,6 +51,10 @@ class PerfilViewController: UIViewController {
         txtNombre.placeholder = "Ingresa tu nombre"
         txtCorreo.placeholder = "Ingresa tu correo"
         txtTelefono.placeholder = "Ingresa tu celular"
+        
+        txtNombre.isEnabled = false
+        txtCorreo.isEnabled = false
+        txtTelefono.isEnabled = false
         
         txtCorreo.keyboardType = .emailAddress
         txtTelefono.keyboardType = .numberPad
@@ -74,106 +77,14 @@ class PerfilViewController: UIViewController {
         telefonoOriginal = txtTelefono.text ?? ""
     }
     
-    //MARK: Controlar modo edición
-    
-    func configurarModoEdicion(_ editar: Bool) {
-        
-        txtNombre.isEnabled = editar
-        txtCorreo.isEnabled = editar
-        txtTelefono.isEnabled = editar
-        
-        btnEditar.isHidden = editar
-        btnGuardarCambios.isHidden = !editar
-        btnCancelar.isHidden = !editar
-    }
-    
-    //validar datos
-    
-    func validarDatos() -> Bool {
-        
-        let nombre = txtNombre.text ?? ""
-        let correo = txtCorreo.text ?? ""
-        let telefono = txtTelefono.text ?? ""
-        
-        let nombreLimpio = nombre.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
-        let correoLimpio = correo.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
-        let telefonoLimpio = telefono.filter { $0.isNumber }
-        
-        
-        guard !nombreLimpio.isEmpty else {
-            mostrarAlerta(titulo: "Validación", mensaje: "Ingrese su nombre")
-            return false
-        }
-        
-        guard correoLimpio.contains("@"), correoLimpio.contains(".") else {
-            mostrarAlerta(titulo: "Validación", mensaje:"Ingrese un correo válido")
-            return false
-        }
-        
-        guard telefonoLimpio.count == 9 else {
-            mostrarAlerta(titulo: "Validación", mensaje: "Ingrese un teléfono válido de 9 dígitos")
-            return false
-        }
-        
-        return true
-    }
     
     
     
     @IBAction func btnEditarPerfil(_ sender: UIButton) {
-        
-        configurarModoEdicion(true)
-        
-        txtNombre.becomeFirstResponder()
-    }
-    
-    
-    @IBAction func btnCancelar(_ sender: UIButton) {
-        
-        txtNombre.text = nombreOriginal
-        txtCorreo.text = correoOriginal
-        txtTelefono.text = telefonoOriginal
-        
-        configurarModoEdicion(false)
-    }
-    
-    
-
-   //MARK: Botón guardar cambios
-    
-    @IBAction func btnGuardarCambios(_ sender: UIButton) {
-        
-        guard validarDatos() else {
-            return
-        }
-        
-        
-        let nombre = txtNombre.text!.trimmingCharacters(
-            in: .whitespacesAndNewlines)
-        let correo = txtCorreo.text!.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
-        let telefono = txtTelefono.text!.filter { $0.isNumber}
-        
-        UserDefaults.standard.set(nombre, forKey: "perfilNombre")
-        UserDefaults.standard.set(correo, forKey: "perfilCorreo")
-        UserDefaults.standard.set(telefono, forKey: "perfilTelefono")
-        
-        guardarDatosOriginales()
-        configurarModoEdicion(false)
-        
-        
-        mostrarAlerta(
-            titulo: "Perfil guardado",
-            mensaje: "Tus datos fueron guardados correctamente."
-        )
-        
+        performSegue(withIdentifier: "irAEditarPerfil", sender: self)
         
     }
+    
     
     
     
