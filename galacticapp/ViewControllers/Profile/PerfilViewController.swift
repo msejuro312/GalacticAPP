@@ -81,8 +81,7 @@ class PerfilViewController: UIViewController {
     
     
     @IBAction func btnEditarPerfil(_ sender: UIButton) {
-        performSegue(withIdentifier: "irAEditarPerfil", sender: self)
-        
+        // La navegación la hace el segue del Storyboard.
     }
     
     

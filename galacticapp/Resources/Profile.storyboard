@@ -69,7 +69,7 @@
                                 <buttonConfiguration key="configuration" style="filled" title="Editar perfil"/>
                                 <connections>
                                     <action selector="btnEditarPerfil:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="xBC-CY-5B8"/>
-                                    <segue destination="m8R-pT-lN0" kind="show" identifier="irAEditarPerfil" id="V9b-9E-ct4"/>
+                                    <segue destination="m8R-pT-lN0" kind="show" id="JpV-VD-iTj"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kbP-da-XFH">
@@ -172,7 +172,7 @@
         <!--Editar Pefil View Controller-->
         <scene sceneID="bbG-dh-egG">
             <objects>
-                <viewController id="m8R-pT-lN0" customClass="EditarPefilViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController useStoryboardIdentifierAsRestorationIdentifier="YES" id="m8R-pT-lN0" customClass="EditarPefilViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="r8r-1J-djE">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
