@@ -178,7 +178,9 @@ class EditarPefilViewController: UIViewController {
         mostrarAlerta(
             titulo: "perfil guardado",
             mensaje: "Tus datos fueron guardados correctamente."
-        )
+        ) {
+            self.navigationController?.popViewController(animated: true)
+        }
         
         
     }
@@ -186,27 +188,33 @@ class EditarPefilViewController: UIViewController {
     
     @IBAction func btnCancelar(_ sender: UIButton) {
         
-       // navigationController?.popViewController(animated: true)
-        
-        dismiss(animated: true)
+       navigationController?.popViewController(animated: true)
         
         
     }
     
     //MARK: Mostrar alerta
     
-    func mostrarAlerta(titulo: String, mensaje: String) {
+    func mostrarAlerta(
+        titulo: String,
+        mensaje: String, 
+        alAceptar:(() -> Void)? = nil 
+        
+       ) {
         
         let alerta = UIAlertController(
             title: titulo,
             message: mensaje,
-            preferredStyle: .alert)
+            preferredStyle: .alert
+            )
         
         alerta.addAction(
             UIAlertAction(
                 title: "Aceptar",
                 style: .default
-        )
+        ) { _ in
+            alAceptar?()
+        }
             )
             
             present(alerta, animated: true)
