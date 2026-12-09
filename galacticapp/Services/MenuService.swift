@@ -1,10 +1,3 @@
-//
-//  MenuService.swift
-//  galacticapp
-//
-//  Created by Manuel on 27/11/26.
-//
-
 import Foundation
 
 protocol MenuServicing {
@@ -13,12 +6,101 @@ protocol MenuServicing {
 
 enum MenuServiceError: LocalizedError {
     case sinMenu
+    case sesionInvalida
+    case sinConexion
+    case servidor(String)
 
     var errorDescription: String? {
         switch self {
         case .sinMenu:
-            return "No hay un menú disponible."
+            return "No hay un menú publicado para esta semana."
+        case .sesionInvalida:
+            return "Tu sesión no está activa. Inicia sesión nuevamente."
+        case .sinConexion:
+            return "No se pudo conectar con el servidor."
+        case .servidor(let mensaje):
+            return mensaje
         }
+    }
+}
+
+final class RemoteMenuService: MenuServicing {
+    static let shared = RemoteMenuService()
+    private init() {}
+
+    func obtenerMenuActual(completion: @escaping (Result<MenuSemanal, Error>) -> Void) {
+        guard let autorizacion = AuthService.shared.headerAutorizacion else {
+            completion(.failure(MenuServiceError.sesionInvalida))
+            return
+        }
+
+        var request = URLRequest(url: AppConfig.apiBaseURL.appendingPathComponent("menus/actual"))
+        request.httpMethod = "GET"
+        request.setValue(autorizacion, forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = 30
+
+        URLSession.shared.dataTask(with: request) { datos, respuesta, error in
+            DispatchQueue.main.async {
+                if let error = error as NSError? {
+                    if error.domain == NSURLErrorDomain && error.code == NSURLErrorTimedOut {
+                        completion(.failure(MenuServiceError.servidor("La conexión tardó demasiado. Intenta nuevamente.")))
+                    } else {
+                        completion(.failure(MenuServiceError.sinConexion))
+                    }
+                    return
+                }
+
+                guard let http = respuesta as? HTTPURLResponse, let datos = datos else {
+                    completion(.failure(MenuServiceError.servidor("No se recibió una respuesta válida del servidor.")))
+                    return
+                }
+
+                switch http.statusCode {
+                case 200:
+                    guard let menu = try? JSONDecoder().decode(MenuSemanal.self, from: datos) else {
+                        completion(.failure(MenuServiceError.servidor("No se pudo interpretar el menú recibido.")))
+                        return
+                    }
+                    let dias = (menu.dias ?? []).sorted { (.fecha ?? "") < (.fecha ?? "") }
+                    let menuOrdenado = MenuSemanal(idMenu: menu.idMenu,
+                                                   fechaInicio: menu.fechaInicio,
+                                                   fechaFin: menu.fechaFin,
+                                                   estado: menu.estado,
+                                                   publicadoEn: menu.publicadoEn,
+                                                   dias: dias)
+                    if dias.isEmpty {
+                        completion(.failure(MenuServiceError.sinMenu))
+                    } else {
+                        completion(.success(menuOrdenado))
+                    }
+                case 204, 404:
+                    completion(.failure(MenuServiceError.sinMenu))
+                case 401, 403:
+                    completion(.failure(MenuServiceError.sesionInvalida))
+                default:
+                    completion(.failure(MenuServiceError.servidor(Self.leerMensaje(datos) ?? "No se pudo cargar el menú (código \(http.statusCode)).")))
+                }
+            }
+        }.resume()
+    }
+
+    private static func leerMensaje(_ datos: Data?) -> String? {
+        guard let datos = datos, !datos.isEmpty else { return nil }
+        if let json = try? JSONSerialization.jsonObject(with: datos) as? [String: Any] {
+            if let mensaje = json["mensaje"] as? String, !mensaje.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                return mensaje
+            }
+            if let message = json["message"] as? String, !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                return message
+            }
+        }
+        if let texto = String(data: datos, encoding: .utf8) {
+            let limpio = texto.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !limpio.isEmpty, limpio.count <= 200, !limpio.hasPrefix("<") {
+                return limpio
+            }
+        }
+        return nil
     }
 }
 

@@ -1,10 +1,3 @@
-//
-//  MenuSemanalViewController.swift
-//  galacticapp
-//
-//  Created by Manuel on 25/11/26.
-//
-
 import UIKit
 
 final class MenuSemanalViewController: UIViewController {
@@ -16,12 +9,14 @@ final class MenuSemanalViewController: UIViewController {
 
     private let activityIndicator = UIActivityIndicatorView(style: .large)
     private let estadoLabel = UILabel()
+    private var botonPedido: UIButton?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Menú semanal"
         configurarTabla()
         configurarEstados()
+        configurarAccesoPedido()
         cargarMenu()
     }
 
@@ -54,6 +49,51 @@ final class MenuSemanalViewController: UIViewController {
             estadoLabel.leadingAnchor.constraint(greaterThanOrEqualTo: view.leadingAnchor, constant: 24),
             estadoLabel.trailingAnchor.constraint(lessThanOrEqualTo: view.trailingAnchor, constant: -24)
         ])
+    }
+
+    private func configurarAccesoPedido() {
+        if navigationController != nil {
+            navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Armar pedido",
+                                                                style: .done,
+                                                                target: self,
+                                                                action: #selector(abrirModuloPedido))
+            return
+        }
+
+        let boton = UIButton(type: .system)
+        boton.translatesAutoresizingMaskIntoConstraints = false
+        boton.setTitle("ARMAR MI PEDIDO", for: .normal)
+        boton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
+        boton.setTitleColor(.white, for: .normal)
+        boton.backgroundColor = UIColor(red: 0.45, green: 0.20, blue: 0.60, alpha: 1)
+        boton.layer.cornerRadius = 12
+        boton.addTarget(self, action: #selector(abrirModuloPedido), for: .touchUpInside)
+        view.addSubview(boton)
+
+        NSLayoutConstraint.activate([
+            boton.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
+            boton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
+            boton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -12),
+            boton.heightAnchor.constraint(equalToConstant: 48)
+        ])
+
+        tableView.contentInset.bottom = 76
+        tableView.verticalScrollIndicatorInsets.bottom = 76
+        botonPedido = boton
+    }
+
+    @objc private func abrirModuloPedido() {
+        let storyboard = UIStoryboard(name: "Order", bundle: nil)
+        guard let destino = storyboard.instantiateInitialViewController() else {
+            let alerta = UIAlertController(title: "Módulo no disponible",
+                                          message: "No se pudo abrir el módulo de pedidos.",
+                                          preferredStyle: .alert)
+            alerta.addAction(UIAlertAction(title: "Aceptar", style: .default))
+            present(alerta, animated: true)
+            return
+        }
+        destino.modalPresentationStyle = .fullScreen
+        present(destino, animated: true)
     }
 
     private func cargarMenu() {
