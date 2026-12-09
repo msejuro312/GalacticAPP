@@ -34,6 +34,12 @@ class PerfilViewController: UIViewController {
             
         
         }
+
+        override func viewWillAppear(_ animated: Bool) {
+         super.viewWillAppear(animated)
+         cargarPerfil()
+
+        }
     
     
     //MARK: configurar imagen perfil

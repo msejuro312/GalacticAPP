@@ -74,67 +74,79 @@ class NotificacionesViewController: UIViewController {
     @objc func cambioNotificaciones() {
         
         let activado = switchNotificaciones.isOn
-        
-        UserDefaults.standard.set(activado, forKey: "NotificacionesActivas")
-        
-        switchPedidos.isEnabled = activado
-        switchPromociones.isEnabled = activado
-        
+
         if !activado {
+
             switchPedidos.setOn(false, animated: true)
             switchPromociones.setOn(false, animated: true)
-            
+
+            switchPedidos.isEnabled = false
+            switchPromociones.isEnabled = false
+
+            UserDefaults.standard.set(false, forKey: "notificacionesActivas")
             UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
             UserDefaults.standard.set(false, forKey: "notificacionesPromociones")
-            
-            
+
+        
         } else {
-            solicitarPermisoNotificaciones()
+
+    
+        switchPedidos.isEnabled = false
+        switchPromociones.isEnabled = false
+        
+  
+            NotificationService.shared.solicitarPermiso { permitido in
+            
+            DispatchQueue.main.async {
+
+
+            if permitido {
+
+
+                self.switchPedidos.isEnabled = true
+                self.switchPromociones.isEnabled = true
+
+                UserDefaults.standard.set(
+                    true,
+                    forKey: "notificacionesActivas"
+                )
+
+                print("Permiso de notificaciones concedido")
+
+            } else {
+
+                self.switchNotificaciones.setOn(false, animated: true)
+                self.switchPedidos.setOn(false, animated: true)
+                self.switchPromociones.setOn(false, animated: true)
+
+                UserDefaults.standard.set(false, forKey: "notificacionesActivas")
+                UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
+                UserDefaults.standard.set(false, forKey: "notificacionesPromociones")
+
+                print("Permiso de notificaciones denegado")
+
+            }
+
         }
-        
-        
-        
+            
     }
+        }   
+}
     
     @objc func cambioPedidos() {
-        UserDefaults.standard.set(switchPedidos.isOn, forKey: "NotificacionesPedido")
+        UserDefaults.standard.set(
+            switchPedidos.isOn,
+             forKey: "notificacionesPedidos")
     }
     
     //MARK: Promociones
     
     @objc func cambioPromociones() {
         
-        UserDefaults.standard.set(switchPromociones.isOn, forKey: "NotificacionesPromociones")
+        UserDefaults.standard.set(switchPromociones.isOn, forKey: "notificacionesPromociones")
     }
     
-    
-    //MARK: Solicitar permisos
-    
-    func solicitarPermisoNotificaciones() {
-        
-        UNUserNotificationCenter.current().requestAuthorization(
-            options: [.alert, .sound, .badge]
-        ) { permitido, error in
-            
-            DispatchQueue.main.async {
-                
-                if let error = error {
-                    print("Error al solicitar permiso: \(error.localizedDescription)")
-                    return
-                }
-                
-                if permitido {
-                    print("Permiso de notificaciones concedido")
-                } else {
-                    print("Permiso de notificaciones denegado")
-                }
-            }
-            
-            
-        }
-    }
-    
-    
+  
     
 }
     
