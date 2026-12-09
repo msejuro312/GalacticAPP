@@ -8,5 +8,5 @@
 import Foundation
 
 enum AppConfig {
-    static let apiBaseURL = URL(string: "http://localhost:8080/api")!
+    static let apiBaseURL = URL(string: "https://damiigrupo5galacticapp-production.up.railway.app/api")!
 }
