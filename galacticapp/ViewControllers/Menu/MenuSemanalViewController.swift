@@ -11,7 +11,7 @@ final class MenuSemanalViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
 
-    private let menuService: MenuServicing = MockMenuService()
+    private let menuService: MenuServicing = RemoteMenuService.shared
     private var dias: [MenuDia] = []
 
     private let activityIndicator = UIActivityIndicatorView(style: .large)
@@ -110,10 +110,26 @@ extension MenuSemanalViewController: UITableViewDataSource, UITableViewDelegate 
 
         let dia = dias[indexPath.row]
         cell.configurar(con: dia)
-        cell.onPlatoSeleccionado = { plato in
-            print("Plato seleccionado: \(plato.nombre)")
+        cell.onPlatoSeleccionado = { [weak self] plato in
+            self?.mostrarDetalle(plato)
         }
 
         return cell
+    }
+    
+    private func mostrarDetalle(_ plato: Plato) {
+        let storyboard = UIStoryboard(name: "Menu", bundle: nil)
+
+        guard let detalle = storyboard.instantiateViewController(
+            withIdentifier: "DetallePlatoViewController"
+        ) as? DetallePlatoViewController else {
+            return
+        }
+
+        detalle.plato = plato
+
+        let navegacion = UINavigationController(rootViewController: detalle)
+        navegacion.modalPresentationStyle = .pageSheet
+        present(navegacion, animated: true)
     }
 }
