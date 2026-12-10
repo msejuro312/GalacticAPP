@@ -10,7 +10,7 @@ import UIKit
 class EditarPefilViewController: UIViewController {
     
     
-    
+    private let perfilLocal = PerfilLocalRepository()
     
     @IBOutlet weak var txtNombres: UITextField!
     @IBOutlet weak var Apellidos: UITextField!
@@ -52,23 +52,60 @@ class EditarPefilViewController: UIViewController {
     
     func cargarDatosPerfil() {
         PerfilService.shared.obtenerPerfil { [weak self] resultado in 
-        guard let self, case .success(let perfil) = resultado else { 
-             return
-        }
+        guard let self else {  return }
+
+        switch resultado {
+        case .success(let perfil):
+             self.txtNombres.text = perfil.usuario?.nombres
+             self.Apellidos.text = perfil.usuario?.apellidos
+             self.txtCorreo.text = perfil.usuario?.email
+             self.txtTelefono.text = perfil.telefono 
+             self.txtDireccion.text = perfil.direccion
+             self.txtReferencia.text = perfil.referencia
+             self.txtZona.text = perfil.zona?.nombre
+
+             self.actualizarPerfilLocal(perfil)
+
+        case .failure:
+             self.cargarPerfilLocal()     
         
-        self.txtNombres.text = perfil.usuario?.nombres
-        self.Apellidos.text = perfil.usuario?.apellidos
-        self.txtCorreo.text = perfil.usuario?.email
-        self.txtTelefono.text = perfil.telefono 
-        self.txtDireccion.text = perfil.direccion
-        self.txtReferencia.text = perfil.referencia
-        self.txtZona.text = perfil.zona?.nombre
-        
-        
+        }      
       
-        } 
+      } 
         
     }
+
+    private func actualizarPerfilLocal(_ perfil: ClientePerfil) {
+      perfilLocal.guardarPerfil(
+          nombres: perfil.usuario?.nombres ?? "",
+          apellidos: perfil.usuario?.apellidos ?? "",
+          correo: perfil.usuario?.email ?? "",
+          telefono: perfil.telefono ?? "",
+          direccion: perfil.direccion ?? "",
+          referencia: perfil.referencia ?? "",
+           zona: perfil.zona?.nombre ?? ""
+
+      )
+
+    }
+
+    private func cargarPerfilLocal() {
+     guard let perfil = perfilLocal.obtenerPerfil() else {
+        return
+     }
+    
+          txtNombres.text = perfil.nombres
+          Apellidos.text = perfil.apellidos
+          txtCorreo.text = perfil.correo
+          txtTelefono.text = perfil.telefono 
+          txtDireccion.text = perfil.direccion 
+          txtReferencia.text = perfil.referencia
+          txtZona.text = perfil.zona 
+
+
+
+    } 
+    
     
     //Validar datos
     
@@ -217,7 +254,9 @@ class EditarPefilViewController: UIViewController {
             guard let self else { return }
 
             switch resultado {
-            case .success:
+            case .success(let perfil):
+              self.actualizarPerfilLocal(perfil)
+
               self.mostrarAlerta(
                  titulo: "Perfil guardado",
                  mensaje: "Tus datos fueron guardados correctamente."
@@ -227,8 +266,11 @@ class EditarPefilViewController: UIViewController {
               }  
 
               case .failure(let error):
-                  self.mostrarAlerta(titulo: "Error", mensaje: error.localizedDescription)
+              self.mostrarAlerta(
+              titulo: "Error",
+              mensaje: error.localizedDescription
 
+              )
 
             }
        
@@ -276,5 +318,5 @@ class EditarPefilViewController: UIViewController {
 
 }
 
-
-
+    
+    

@@ -22,6 +22,7 @@ class PerfilViewController: UIViewController {
     private var nombreOriginal = ""
     private var correoOriginal = ""
     private var telefonoOriginal = ""
+    private let perfilLocal = PerfilLocalRepository()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -77,11 +78,51 @@ class PerfilViewController: UIViewController {
         self.txtNombre.text = perfil.usuario?.nombreCompleto
         self.txtCorreo.text = perfil.usuario?.email
         self.txtTelefono.text = perfil.telefono
+        self.actualizarPerfilLocal(perfil)
 
-        case .failure(let error):
-          self.mostrarAlerta(titulo: "Perfil", mensaje: error.localizedDescription)
+        case .failure:
+          self.cargarPerfilLocal()
         
     }
+
+        }
+
+
+    private func actualizarPerfilLocal(_ perfil: ClientePerfil) {
+      perfilLocal.guardarPerfil(
+          nombres: perfil.usuario?.nombres ?? "",
+          apellidos: perfil.usuario?.apellidos ?? "",
+          correo: perfil.usuario?.email ?? "",
+          telefono: perfil.telefono ?? "",
+          direccion: perfil.direccion ?? "",
+          referencia: perfil.referencia?? "",
+          zona: perfil.zona?.nombre ?? ""
+
+      )
+
+    }
+
+    private func cargarPerfilLocal() {
+    guard let perfil = perfilLocal.obtenerPerfil() else {
+        mostrarAlerta(
+         titulo: "Perfil",
+         mensaje: "No hay conexión y no hay datos guardados."
+        )
+        return
+    }
+
+    let nombreCompleto = [perfil.nombres, perfil.apellidos]
+       .filter { !$0.isEmpty }
+       .joined(separator: " ")
+
+    txtNombre.text = nombreCompleto
+    txtCorreo.text = perfil.correo
+    txtTelefono.text = perfil.telefono
+
+    }
+
+
+        
     
     //MARK: Guardar datos originales
     
@@ -151,4 +192,6 @@ class PerfilViewController: UIViewController {
         
         present(alerta, animated: true)
     }
+}
+
 }
