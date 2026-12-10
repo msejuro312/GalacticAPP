@@ -13,12 +13,83 @@ protocol MenuServicing {
 
 enum MenuServiceError: LocalizedError {
     case sinMenu
+    case sesionInvalida
+    case sinConexion
+    case servidor(String)
 
     var errorDescription: String? {
         switch self {
         case .sinMenu:
-            return "No hay un menú disponible."
+            return "No hay un menú publicado para esta semana."
+        case .sesionInvalida:
+            return "Tu sesión no está activa. Inicia sesión nuevamente."
+        case .sinConexion:
+            return "No se pudo conectar con el servidor."
+        case .servidor(let mensaje):
+            return mensaje
         }
+    }
+}
+
+final class RemoteMenuService: MenuServicing {
+
+    static let shared = RemoteMenuService()
+    private init() {}
+
+    func obtenerMenuActual(completion: @escaping (Result<MenuSemanal, Error>) -> Void) {
+        guard let autorizacion = AuthService.shared.headerAutorizacion else {
+            completion(.failure(MenuServiceError.sesionInvalida))
+            return
+        }
+
+        var request = URLRequest(
+            url: AppConfig.apiBaseURL.appendingPathComponent("menus/actual")
+        )
+        request.httpMethod = "GET"
+        request.setValue(autorizacion, forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = 30
+
+        URLSession.shared.dataTask(with: request) { datos, respuesta, error in
+            DispatchQueue.main.async {
+                if error != nil {
+                    completion(.failure(MenuServiceError.sinConexion))
+                    return
+                }
+
+                guard let http = respuesta as? HTTPURLResponse,
+                      let datos = datos else {
+                    completion(.failure(MenuServiceError.servidor("No se recibió una respuesta válida.")))
+                    return
+                }
+
+                guard http.statusCode == 200 else {
+                    if http.statusCode == 401 || http.statusCode == 403 {
+                        completion(.failure(MenuServiceError.sesionInvalida))
+                    } else {
+                        completion(.failure(MenuServiceError.servidor("No se pudo cargar el menú (\(http.statusCode)).")))
+                    }
+                    return
+                }
+
+                guard let menu = try? JSONDecoder().decode(MenuSemanal.self, from: datos),
+                      let dias = menu.dias,
+                      !dias.isEmpty else {
+                    completion(.failure(MenuServiceError.sinMenu))
+                    return
+                }
+
+                let ordenado = MenuSemanal(
+                    idMenu: menu.idMenu,
+                    fechaInicio: menu.fechaInicio,
+                    fechaFin: menu.fechaFin,
+                    estado: menu.estado,
+                    publicadoEn: menu.publicadoEn,
+                    dias: dias.sorted { ($0.fecha ?? "") < ($1.fecha ?? "") }
+                )
+
+                completion(.success(ordenado))
+            }
+        }.resume()
     }
 }
 

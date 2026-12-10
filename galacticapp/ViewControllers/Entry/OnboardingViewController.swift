@@ -105,13 +105,9 @@ class OnboardingViewController: UIViewController {
     }
     
     private func irAlMenu() {
-        let storyboard = UIStoryboard(name: "Menu", bundle: nil)
-        guard let destino = storyboard.instantiateInitialViewController() else {
-            performSegue(withIdentifier: "irALogin", sender: nil)
-            return
-        }
-        destino.modalPresentationStyle = .fullScreen
-        present(destino, animated: true)
+        let tabBar = MainTabBarController()
+        tabBar.modalPresentationStyle = .fullScreen
+        present(tabBar, animated: true)
     }
 }
 
