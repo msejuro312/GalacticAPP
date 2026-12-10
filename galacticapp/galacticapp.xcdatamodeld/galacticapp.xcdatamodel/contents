@@ -13,4 +13,14 @@
         <attribute name="id" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="total" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
     </entity>
+    <entity name="PerfilLocalEntity" representedClassName="PerfilLocalEntity" syncable="YES">
+        <attribute name="apellidos" attributeType="String"/>
+        <attribute name="correo" attributeType="String"/>
+        <attribute name="direccion" attributeType="String"/>
+        <attribute name="fechaActualizacion" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="nombres" attributeType="String"/>
+        <attribute name="referencia" attributeType="String"/>
+        <attribute name="telefono" attributeType="String"/>
+        <attribute name="zona" attributeType="String"/>
+    </entity>
 </model>
