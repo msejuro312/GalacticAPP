@@ -70,23 +70,23 @@ class PerfilViewController: UIViewController {
  //MARK: Cargar perfil
     
     func cargarPerfil() {
-        PerfilService.shared.obtenerPerfil { [weak self] resultado in 
-        guard let self else { return }
-        
-        switch resultado {
-        case .success(let perfil):
-        self.txtNombre.text = perfil.usuario?.nombreCompleto
-        self.txtCorreo.text = perfil.usuario?.email
-        self.txtTelefono.text = perfil.telefono
-        self.actualizarPerfilLocal(perfil)
-
-        case .failure:
-          self.cargarPerfilLocal()
-        
-    }
-
+        PerfilService.shared.obtenerPerfil { [weak self] resultado in
+            guard let self else { return }
+            
+            switch resultado {
+            case .success(let perfil):
+                self.txtNombre.text = perfil.usuario?.nombreCompleto
+                self.txtCorreo.text = perfil.usuario?.email
+                self.txtTelefono.text = perfil.telefono
+                self.actualizarPerfilLocal(perfil)
+                
+            case .failure:
+                self.cargarPerfilLocal()
+                
+            }
+            
         }
-
+    }
 
     private func actualizarPerfilLocal(_ perfil: ClientePerfil) {
       perfilLocal.guardarPerfil(
@@ -95,7 +95,7 @@ class PerfilViewController: UIViewController {
           correo: perfil.usuario?.email ?? "",
           telefono: perfil.telefono ?? "",
           direccion: perfil.direccion ?? "",
-          referencia: perfil.referencia?? "",
+          referencia: perfil.referencia ?? "",
           zona: perfil.zona?.nombre ?? ""
 
       )
@@ -194,4 +194,4 @@ class PerfilViewController: UIViewController {
     }
 }
 
-}
+

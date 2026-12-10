@@ -15,7 +15,7 @@ final class PerfilService {
    static let shared = PerfilService()
    private init() {}
 
-   func obtenerPerfil(completion: @escaping (Result<ClientePerfil, AuthError) -> Void) {
+    func obtenerPerfil(completion: @escaping (Result<ClientePerfil, AuthError>) -> Void) {
 
    guard let autorizacion = AuthService.shared.headerAutorizacion else {
        completion(.failure(.credencialesInvalidas))
