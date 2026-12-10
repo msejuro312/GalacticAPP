@@ -135,7 +135,7 @@ class HistorialViewController: UIViewController, UITableViewDelegate, UITableVie
     }
     
     private func colorParaEstado(_ estado: String) -> UIColor {
-        switch estado.lowercased() {
+        switch estado.uppercased() {
         case "PENDIENTE":
             return .systemOrange
         case "CONFIRMADO":
@@ -154,7 +154,7 @@ class HistorialViewController: UIViewController, UITableViewDelegate, UITableVie
     }
     
     private func simboloParaEstado(_ estado: String) -> String {
-        switch estado.lowercased() {
+        switch estado.uppercased() {
         case "PENDIENTE":
             return "clock.fill"
         case "CONFIRMADO":
