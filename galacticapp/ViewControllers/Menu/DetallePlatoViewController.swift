@@ -14,21 +14,51 @@ final class DetallePlatoViewController: UIViewController {
     @IBOutlet weak var categoriaLabel: UILabel!
     @IBOutlet weak var descripcionLabel: UILabel!
     @IBOutlet weak var precioLabel: UILabel!
+    @IBOutlet weak var detalleStackView: UIStackView!
 
     var plato: Plato?
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = UIColor(named: "BrandPurple")
+
+        detalleStackView.backgroundColor = UIColor(named: "BrandSurface")
+        detalleStackView.layer.cornerRadius = 16
+        detalleStackView.clipsToBounds = true
+        detalleStackView.isLayoutMarginsRelativeArrangement = true
+        detalleStackView.layoutMargins = UIEdgeInsets(
+            top: 16,
+            left: 16,
+            bottom: 16,
+            right: 16
+        )
+
+        precioLabel.textColor = UIColor(named: "BrandGreen")
         configurarVista()
         
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
+        let cerrar = UIBarButtonItem(
             barButtonSystemItem: .close,
             target: self,
             action: #selector(cerrar)
         )
+        cerrar.tintColor = .white
+        navigationItem.rightBarButtonItem = cerrar
+        
+        navigationController?.navigationBar.tintColor = .white
+        navigationController?.navigationBar.standardAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor.white
+        ]
+        navigationController?.navigationBar.scrollEdgeAppearance?.titleTextAttributes = [
+            .foregroundColor: UIColor.white
+        ]
         
         
     }
+    
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        .lightContent
+    }
+    
     
     @objc private func cerrar() {
         dismiss(animated: true)

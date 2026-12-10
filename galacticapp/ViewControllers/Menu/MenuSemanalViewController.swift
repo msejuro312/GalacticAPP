@@ -23,12 +23,29 @@ final class MenuSemanalViewController: UIViewController {
         configurarTabla()
         configurarEstados()
         cargarMenu()
+        
+        navigationItem.title = ""
+        navigationController?.navigationBar.tintColor = .white
+        navigationController?.navigationBar.standardAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor.white
+        ]
+        navigationController?.navigationBar.scrollEdgeAppearance?.titleTextAttributes = [
+            .foregroundColor: UIColor.white
+        ]
+        
+        
+    }
+    
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        .lightContent
     }
 
     private func configurarTabla() {
         tableView.dataSource = self
         tableView.delegate = self
         tableView.backgroundColor = .clear
+        tableView.backgroundView = nil
+        tableView.isOpaque = false
         tableView.separatorStyle = .none
         tableView.rowHeight = 190
     }

@@ -54,27 +54,33 @@ final class MainTabBarController: UITabBarController {
     }
 
     private func configurarEstilo() {
-        let morado = UIColor(red: 0.45, green: 0.20, blue: 0.60, alpha: 1)
+        let morado = UIColor(named: "BrandPurple") ?? .systemPurple
 
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = .white
 
-        appearance.stackedLayoutAppearance.normal.iconColor = .systemGray
-        appearance.stackedLayoutAppearance.normal.titleTextAttributes = [
-            .foregroundColor: UIColor.systemGray
+        let layouts = [
+            appearance.stackedLayoutAppearance,
+            appearance.inlineLayoutAppearance,
+            appearance.compactInlineLayoutAppearance
         ]
 
-        appearance.stackedLayoutAppearance.selected.iconColor = morado
-        appearance.stackedLayoutAppearance.selected.titleTextAttributes = [
-            .foregroundColor: morado
-        ]
+        for layout in layouts {
+            layout.normal.iconColor = .systemGray
+            layout.normal.titleTextAttributes = [
+                .foregroundColor: UIColor.systemGray
+            ]
+            layout.selected.iconColor = morado
+            layout.selected.titleTextAttributes = [
+                .foregroundColor: morado
+            ]
+        }
 
         tabBar.standardAppearance = appearance
         tabBar.scrollEdgeAppearance = appearance
         tabBar.tintColor = morado
         tabBar.unselectedItemTintColor = .systemGray
         tabBar.isTranslucent = false
-        tabBar.isHidden = false
     }
 }
