@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -29,18 +30,19 @@
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Menú semanal" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jkk-re-FUi" userLabel="titleLabel">
                                         <rect key="frame" x="68" y="8" width="285" height="21"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                        <nil key="textColor"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Lunes a viernes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zIC-zV-E6V" userLabel="subtitleLabel">
                                         <rect key="frame" x="68" y="33" width="285" height="16"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="0.69999999999999996" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="Jkk-re-FUi" secondAttribute="trailing" id="44Y-lc-aXA"/>
                                     <constraint firstItem="Cy9-VP-xy4" firstAttribute="leading" secondItem="DA8-8t-w9O" secondAttribute="leading" id="7Nr-jf-A6N"/>
@@ -56,6 +58,7 @@
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="190" estimatedRowHeight="190" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="ld5-Yi-5HD" userLabel="tableView">
                                 <rect key="frame" x="0.0" y="238" width="393" height="546"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="MenuDiaCell" rowHeight="190" id="uuf-LO-2l6" userLabel="MenuDiaCell" customClass="MenuDiaTableViewCell" customModule="galacticapp" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50" width="393" height="190"/>
@@ -138,7 +141,7 @@
                                                             </cells>
                                                         </collectionView>
                                                     </subviews>
-                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstItem="7Cx-qy-8DV" firstAttribute="leading" secondItem="Noo-ua-Krs" secondAttribute="trailing" constant="8" id="CaD-8z-pUq"/>
                                                         <constraint firstItem="Noo-ua-Krs" firstAttribute="leading" secondItem="lzZ-bL-qGR" secondAttribute="leading" constant="16" id="FSw-Mj-w8K"/>
@@ -159,7 +162,9 @@
                                                 <constraint firstAttribute="bottom" secondItem="lzZ-bL-qGR" secondAttribute="bottom" constant="8" id="hvB-px-47A"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <connections>
+                                            <outlet property="cardView" destination="lzZ-bL-qGR" id="p4w-UV-qs8"/>
                                             <outlet property="dateLabel" destination="7Cx-qy-8DV" id="gYy-22-NAo"/>
                                             <outlet property="dayLabel" destination="Noo-ua-Krs" id="3QW-do-DS4"/>
                                             <outlet property="platosCollectionView" destination="oZ9-BA-trd" id="EbL-Z0-Zsf"/>
@@ -169,7 +174,7 @@
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="BrandPurple"/>
                         <constraints>
                             <constraint firstItem="ld5-Yi-5HD" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="5Jd-aX-APL"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="ld5-Yi-5HD" secondAttribute="bottom" id="5N2-Fj-woA"/>
@@ -188,16 +193,85 @@
             </objects>
             <point key="canvasLocation" x="140" y="131"/>
         </scene>
+        <!--Detalle Plato View Controller-->
+        <scene sceneID="Z0N-MZ-Q4a">
+            <objects>
+                <viewController storyboardIdentifier="DetallePlatoViewController" id="si8-uz-zZJ" customClass="DetallePlatoViewController" customModule="galacticapp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="SbA-ca-Z5b">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Eh1-Nl-AsL" userLabel="detalleStackView">
+                                <rect key="frame" x="20" y="137.99999999999997" width="353" height="365.33333333333326"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="mQV-3j-b4F" userLabel="platoImageView">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="220"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="220" id="HOZ-NR-81k"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pollo al horno con quinua" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uer-cC-w8F" userLabel="nombreLabel">
+                                        <rect key="frame" x="0.0" y="232" width="353" height="33.666666666666686"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Platos de fondo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="F8h-c1-Hlj" userLabel="categoriaLabel">
+                                        <rect key="frame" x="0.0" y="277.66666666666669" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pechuga al horno con quinua y verduras" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gL7-dZ-cjS" userLabel="descripcionLabel">
+                                        <rect key="frame" x="0.0" y="307.66666666666669" width="353" height="19.333333333333314"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="S/ 14.00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y9A-Vp-Te2" userLabel="precioLabel">
+                                        <rect key="frame" x="0.0" y="339" width="353" height="26.333333333333314"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                        <color key="textColor" systemColor="systemGreenColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="xH1-Qh-y0y"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Eh1-Nl-AsL" firstAttribute="leading" secondItem="xH1-Qh-y0y" secondAttribute="leading" constant="20" id="Gxk-rD-dHw"/>
+                            <constraint firstItem="Eh1-Nl-AsL" firstAttribute="top" secondItem="xH1-Qh-y0y" secondAttribute="top" constant="20" id="XlF-dI-ANW"/>
+                            <constraint firstItem="xH1-Qh-y0y" firstAttribute="trailing" secondItem="Eh1-Nl-AsL" secondAttribute="trailing" constant="20" id="v8S-Xu-hao"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="categoriaLabel" destination="F8h-c1-Hlj" id="3ZK-Yw-rwL"/>
+                        <outlet property="descripcionLabel" destination="gL7-dZ-cjS" id="zXL-O2-ziM"/>
+                        <outlet property="detalleStackView" destination="Eh1-Nl-AsL" id="6Jb-EK-Ocg"/>
+                        <outlet property="nombreLabel" destination="uer-cC-w8F" id="8ag-Gn-9CR"/>
+                        <outlet property="platoImageView" destination="mQV-3j-b4F" id="2L4-XI-cVg"/>
+                        <outlet property="precioLabel" destination="Y9A-Vp-Te2" id="gdM-h7-HjC"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8P3-YT-z2J" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="895" y="148"/>
+        </scene>
     </scenes>
     <resources>
-        <systemColor name="secondaryLabelColor">
-            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
+        <namedColor name="BrandPurple">
+            <color red="0.17299999999999999" green="0.053999999999999999" blue="0.17899999999999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemOrangeColor">
-            <color red="1" green="0.58431372550000005" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.55294117647058827" blue="0.15686274509803921" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

@@ -11,7 +11,7 @@ final class MenuSemanalViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
 
-    private let menuService: MenuServicing = MockMenuService()
+    private let menuService: MenuServicing = RemoteMenuService.shared
     private var dias: [MenuDia] = []
 
     private let activityIndicator = UIActivityIndicatorView(style: .large)
@@ -23,12 +23,29 @@ final class MenuSemanalViewController: UIViewController {
         configurarTabla()
         configurarEstados()
         cargarMenu()
+        
+        navigationItem.title = ""
+        navigationController?.navigationBar.tintColor = .white
+        navigationController?.navigationBar.standardAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor.white
+        ]
+        navigationController?.navigationBar.scrollEdgeAppearance?.titleTextAttributes = [
+            .foregroundColor: UIColor.white
+        ]
+        
+        
+    }
+    
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        .lightContent
     }
 
     private func configurarTabla() {
         tableView.dataSource = self
         tableView.delegate = self
         tableView.backgroundColor = .clear
+        tableView.backgroundView = nil
+        tableView.isOpaque = false
         tableView.separatorStyle = .none
         tableView.rowHeight = 190
     }
@@ -68,6 +85,7 @@ final class MenuSemanalViewController: UIViewController {
 
                 switch resultado {
                 case .success(let menu):
+                    self.guardarMenuEnCache(menu)
                     self.dias = menu.dias ?? []
                     self.tableView.reloadData()
                     self.mostrarEstadoVacioSiHaceFalta()
@@ -75,11 +93,40 @@ final class MenuSemanalViewController: UIViewController {
                 case .failure(let error):
                     self.dias = []
                     self.tableView.reloadData()
-                    self.estadoLabel.text = error.localizedDescription
-                    self.estadoLabel.isHidden = false
+                    if !self.cargarMenuDesdeCache() {
+                        self.estadoLabel.text = error.localizedDescription
+                        self.estadoLabel.isHidden = false
+                    }
                 }
             }
         }
+        
+    }
+    
+    
+    private func guardarMenuEnCache(_ menu: MenuSemanal) {
+        guard let datos = try? JSONEncoder().encode(menu),
+              let json = String(data: datos, encoding: .utf8) else {
+            return
+        }
+
+        let semana = menu.fechaInicio ?? "actual"
+        MenuCacheRepository.shared.guardar(semana: semana, json: json)
+    }
+
+    @discardableResult
+    private func cargarMenuDesdeCache() -> Bool {
+        guard let cache = MenuCacheRepository.shared.obtenerUltimo(),
+              let datos = cache.json.data(using: .utf8),
+              let menu = try? JSONDecoder().decode(MenuSemanal.self, from: datos) else {
+            return false
+        }
+
+        dias = menu.dias ?? []
+        tableView.reloadData()
+        estadoLabel.text = "Mostrando el último menú guardado sin conexión."
+        estadoLabel.isHidden = false
+        return true
     }
 
     private func mostrarEstadoVacioSiHaceFalta() {
@@ -110,10 +157,26 @@ extension MenuSemanalViewController: UITableViewDataSource, UITableViewDelegate 
 
         let dia = dias[indexPath.row]
         cell.configurar(con: dia)
-        cell.onPlatoSeleccionado = { plato in
-            print("Plato seleccionado: \(plato.nombre)")
+        cell.onPlatoSeleccionado = { [weak self] plato in
+            self?.mostrarDetalle(plato)
         }
 
         return cell
+    }
+    
+    private func mostrarDetalle(_ plato: Plato) {
+        let storyboard = UIStoryboard(name: "Menu", bundle: nil)
+
+        guard let detalle = storyboard.instantiateViewController(
+            withIdentifier: "DetallePlatoViewController"
+        ) as? DetallePlatoViewController else {
+            return
+        }
+
+        detalle.plato = plato
+
+        let navegacion = UINavigationController(rootViewController: detalle)
+        navegacion.modalPresentationStyle = .pageSheet
+        present(navegacion, animated: true)
     }
 }

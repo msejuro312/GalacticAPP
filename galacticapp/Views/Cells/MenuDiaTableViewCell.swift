@@ -14,6 +14,7 @@ final class MenuDiaTableViewCell:
     @IBOutlet weak var dayLabel: UILabel!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var platosCollectionView: UICollectionView!
+    @IBOutlet weak var cardView: UIView!
     
     var onPlatoSeleccionado: ((Plato) -> Void)?
     
@@ -21,6 +22,16 @@ final class MenuDiaTableViewCell:
     
     override func awakeFromNib() {
         super.awakeFromNib()
+
+        backgroundColor = .clear
+        contentView.backgroundColor = .clear
+        cardView.backgroundColor = UIColor(named: "BrandSurface")
+        cardView.layer.cornerRadius = 16
+        cardView.layer.shadowColor = UIColor.black.cgColor
+        cardView.layer.shadowOpacity = 0.12
+        cardView.layer.shadowRadius = 8
+        cardView.layer.shadowOffset = CGSize(width: 0, height: 4)
+        cardView.layer.masksToBounds = false
 
         platosCollectionView.dataSource = self
         platosCollectionView.delegate = self
