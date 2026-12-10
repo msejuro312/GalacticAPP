@@ -78,8 +78,16 @@ final class DetallePlatoViewController: UIViewController {
             precioLabel.text = "S/ -"
         }
 
-        platoImageView.image = UIImage(systemName: "fork.knife")
-        platoImageView.contentMode = .scaleAspectFit
-        platoImageView.tintColor = .systemGray
+        let nombreImagen = String(format: "plato-%02d", plato.idPlato)
+
+        if let imagen = UIImage(named: nombreImagen) {
+            platoImageView.image = imagen
+            platoImageView.contentMode = .scaleAspectFit
+            platoImageView.tintColor = nil
+        } else {
+            platoImageView.image = UIImage(systemName: "fork.knife")
+            platoImageView.contentMode = .scaleAspectFit
+            platoImageView.tintColor = .systemGray
+        }
     }
 }
