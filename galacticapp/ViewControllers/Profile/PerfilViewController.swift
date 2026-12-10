@@ -69,9 +69,17 @@ class PerfilViewController: UIViewController {
  //MARK: Cargar perfil
     
     func cargarPerfil() {
-        txtNombre.text = UserDefaults.standard.string(forKey: "perfilNombre")
-        txtCorreo.text = UserDefaults.standard.string(forKey: "perfilCorreo")
-        txtTelefono.text = UserDefaults.standard.string(forKey: "perfilTelefono")
+        PerfilService.shared.obtenerPerfil { [weak self] resultado in 
+        guard let self else { return }
+        
+        switch resultado {
+        case .success(let perfil):
+        self.txtNombre.text = perfil.usuario?.nombreCompleto
+        self.txtCorreo.text = perfil.usuario?.email
+        self.txtTelefono.text = perfil.telefono
+
+        case .failure(let error):
+          self.mostrarAlerta(titulo: "Perfil", mensaje: error.localizedDescription)
         
     }
     

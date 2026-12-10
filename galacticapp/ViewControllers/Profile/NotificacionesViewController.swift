@@ -130,7 +130,9 @@ class NotificacionesViewController: UIViewController {
         }
             
     }
-        }   
+
+        }  
+         
 }
     
     @objc func cambioPedidos() {

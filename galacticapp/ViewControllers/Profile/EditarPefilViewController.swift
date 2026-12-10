@@ -51,19 +51,22 @@ class EditarPefilViewController: UIViewController {
     //cargar datos del perfil
     
     func cargarDatosPerfil() {
+        PerfilService.shared.obtenerPerfil { [weak self] resultado in 
+        guard let self, case .success(let perfil) = resultado else { 
+             return
+        }
         
-        txtNombres.text = UserDefaults.standard.string(forKey: "perfilNombre")
-        Apellidos.text = UserDefaults.standard.string(forKey: "perfilApellido")
-        txtCorreo.text = UserDefaults.standard.string(forKey: "perfilCorreo")
-        txtTelefono.text = UserDefaults.standard.string(forKey: "perfilTelefono")
-        txtDireccion.text = UserDefaults.standard.string(forKey: "perfilDireccion")
-        txtReferencia.text = UserDefaults.standard
-            .string(forKey: "perfilReferencia")
-        txtZona.text = UserDefaults.standard.string(forKey: "perfilZona")
+        self.txtNombres.text = perfil.usuario?.nombres
+        self.Apellidos.text = perfil.usuario?.apellidos
+        self.txtCorreo.text = perfil.usuario?.email
+        self.txtTelefono.text = perfil.telefono 
+        self.txtDireccion.text = perfil.direccion
+        self.txtReferencia.text = perfil.referencia
+        self.txtZona.text = perfil.zona?.nombre
         
         
       
-        
+        } 
         
     }
     
@@ -165,26 +168,75 @@ class EditarPefilViewController: UIViewController {
         guard validarDatos() else {
             return
         }
-        
-        UserDefaults.standard.set(txtNombres.text, forKey: "perfilNombre")
-        UserDefaults.standard.set(Apellidos.text, forKey: "perfilApellido")
-        UserDefaults.standard.set(txtCorreo.text, forKey: "perfilCorreo")
-        UserDefaults.standard.set(txtTelefono.text, forKey: "perfilTelefono")
-        UserDefaults.standard.set(txtDireccion.text, forKey: "perfilDireccion")
-        UserDefaults.standard
-            .set(txtReferencia.text, forKey: "perfilReferencia")
-        UserDefaults.standard.set(txtZona.text, forKey: "perfilZona")
-        
-        mostrarAlerta(
-            titulo: "perfil guardado",
-            mensaje: "Tus datos fueron guardados correctamente."
-        ) {
-            self.navigationController?.popViewController(animated: true)
+
+        let zonaTexto = (txtZona.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+
+        RegistroService.shared.listarZonas { [weak self] resultado in 
+           guard let self else { return }
+
+           switch resultado {
+
+           case .failure(let error):
+                self.mostrarAlerta(
+                    titulo: "Error",
+                    mensaje: error.localizedDescription
+                    )
+
+           case .success(let zonas):
+              guard let zona = zonas.first(where: {
+              $0.nombre.caseInsensitiveCompare(zonaTexto) == .orderedSame
+
+              }) else {
+                self.mostrarAlerta(titulo: "Validación",
+                mensaje: "La zona no existe. Ingresa una zona válida."
+                )
+
+                return
+
+              }    
+
+              self.guardarPerfil(idZona: zona.idZona)
+            
+          
+            
+           }  
+
         }
-        
-        
+    } 
+
+        private func guardarPerfil(idZona: Int) {
+         PerfilService.shared.actualizarPerfil(
+         nombres: txtNombres.text ?? "",
+         apellidos: Apellidos.text ?? "",
+         email: txtCorreo.text ?? "",
+         telefono: (txtTelefono.text ?? "").filter { $0.isNumber },
+         direccion: txtDireccion.text ?? "",
+         referencia: txtReferencia.text ?? "",
+         idZona: idZona
+         ) { [weak self] resultado in 
+            guard let self else { return }
+
+            switch resultado {
+            case .success:
+              self.mostrarAlerta(
+                 titulo: "Perfil guardado",
+                 mensaje: "Tus datos fueron guardados correctamente."
+
+              ) {
+                self.navigationController?.popViewController(animated: true)
+              }  
+
+              case .failure(let error):
+                  self.mostrarAlerta(titulo: "Error", mensaje: error.localizedDescription)
+
+
+            }
+       
+        }
+
     }
-    
+           
+
     
     @IBAction func btnCancelar(_ sender: UIButton) {
         
@@ -197,7 +249,7 @@ class EditarPefilViewController: UIViewController {
     
     func mostrarAlerta(
         titulo: String,
-        mensaje: String, 
+        mensaje: String,
         alAceptar:(() -> Void)? = nil 
         
        ) {
@@ -223,3 +275,6 @@ class EditarPefilViewController: UIViewController {
     
 
 }
+
+
+
