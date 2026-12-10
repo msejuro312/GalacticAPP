@@ -68,6 +68,7 @@ final class MenuSemanalViewController: UIViewController {
 
                 switch resultado {
                 case .success(let menu):
+                    self.guardarMenuEnCache(menu)
                     self.dias = menu.dias ?? []
                     self.tableView.reloadData()
                     self.mostrarEstadoVacioSiHaceFalta()
@@ -75,11 +76,40 @@ final class MenuSemanalViewController: UIViewController {
                 case .failure(let error):
                     self.dias = []
                     self.tableView.reloadData()
-                    self.estadoLabel.text = error.localizedDescription
-                    self.estadoLabel.isHidden = false
+                    if !self.cargarMenuDesdeCache() {
+                        self.estadoLabel.text = error.localizedDescription
+                        self.estadoLabel.isHidden = false
+                    }
                 }
             }
         }
+        
+    }
+    
+    
+    private func guardarMenuEnCache(_ menu: MenuSemanal) {
+        guard let datos = try? JSONEncoder().encode(menu),
+              let json = String(data: datos, encoding: .utf8) else {
+            return
+        }
+
+        let semana = menu.fechaInicio ?? "actual"
+        MenuCacheRepository.shared.guardar(semana: semana, json: json)
+    }
+
+    @discardableResult
+    private func cargarMenuDesdeCache() -> Bool {
+        guard let cache = MenuCacheRepository.shared.obtenerUltimo(),
+              let datos = cache.json.data(using: .utf8),
+              let menu = try? JSONDecoder().decode(MenuSemanal.self, from: datos) else {
+            return false
+        }
+
+        dias = menu.dias ?? []
+        tableView.reloadData()
+        estadoLabel.text = "Mostrando el último menú guardado sin conexión."
+        estadoLabel.isHidden = false
+        return true
     }
 
     private func mostrarEstadoVacioSiHaceFalta() {
