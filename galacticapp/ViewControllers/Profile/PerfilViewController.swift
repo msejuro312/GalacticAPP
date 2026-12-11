@@ -157,8 +157,9 @@ class PerfilViewController: UIViewController {
         
         let alerta = UIAlertController(
             title: "Cerrar sesión",
-            message: "Estás segura de que deseas cerrar sesión?",
-            preferredStyle: .alert)
+            message: "¿Estás segura de que deseas cerrar sesión?",
+            preferredStyle: .alert
+            )
         
         alerta.addAction(UIAlertAction(
             title: "Cancelar",
@@ -168,8 +169,19 @@ class PerfilViewController: UIViewController {
         alerta.addAction(UIAlertAction(
             title: "Cerrar sesión",
             style: .destructive
-        ) { _ in
-            print("Solicitud de cierre de sesión")
+        ) { [weak self] _ in 
+        
+        AuthService.shared.cerrarSesion()
+
+        let storyboard = UIStoryboard(name: "Entry", bundle: nil)
+        let inicio = storyboard.instantiateInitialViewController()
+
+        let escena = UIApplication.shared.connectedScenes.first as? UIWindowScene
+        let ventana = escena?.windows.first
+
+        ventana?.rootViewController = inicio
+        ventana?.makeKeyAndVisible()
+    
         })
         
         present(alerta, animated: true)

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import UserNotifications
 
 class NotificacionesViewController: UIViewController {
     
@@ -33,7 +34,7 @@ class NotificacionesViewController: UIViewController {
         switchPromociones.isOn = preferencias
             .bool(forKey: "notificacionesPromociones")
         
-    }
+    }  
     
     //MARK: Configurar switches
     
@@ -86,55 +87,81 @@ class NotificacionesViewController: UIViewController {
             UserDefaults.standard.set(false, forKey: "notificacionesActivas")
             UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
             UserDefaults.standard.set(false, forKey: "notificacionesPromociones")
+            return
 
-        
-        } else {
+        }
 
-    
-        switchPedidos.isEnabled = false
-        switchPromociones.isEnabled = false
-        
-  
-            NotificationService.shared.solicitarPermiso { permitido in
-            
+        UNUserNotificationCenter.current().getNotificationSettings { ajustes in 
             DispatchQueue.main.async {
+                switch ajustes.authorizationStatus {
+                case .notDetermined:
+                    NotificationService.shared.solicitarPermiso{ [weak self] permitido in 
+                       DispatchQueue.main.async {
+                           self?.aplicarEstadoPermiso(permitido)
+                       }
+                    
+                    }
+
+                case .authorized, .provisional, .ephemeral:
+                   self.aplicarEstadoPermiso(true)
+
+                case .denied:
+                   self.aplicarEstadoPermiso(false)
+                   self.mostrarAlertaAjustes()
 
 
-            if permitido {
-
-
-                self.switchPedidos.isEnabled = true
-                self.switchPromociones.isEnabled = true
-
-                UserDefaults.standard.set(
-                    true,
-                    forKey: "notificacionesActivas"
-                )
-
-                print("Permiso de notificaciones concedido")
-
-            } else {
-
-                self.switchNotificaciones.setOn(false, animated: true)
-                self.switchPedidos.setOn(false, animated: true)
-                self.switchPromociones.setOn(false, animated: true)
-
-                UserDefaults.standard.set(false, forKey: "notificacionesActivas")
-                UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
-                UserDefaults.standard.set(false, forKey: "notificacionesPromociones")
-
-                print("Permiso de notificaciones denegado")
-
+                @unknown default:
+                   self.aplicarEstadoPermiso(false)
+   
+    
+                }
             }
 
         }
-            
+
     }
 
-        }  
-         
-}
-    
+   private func aplicarEstadoPermiso(_ permitido: Bool) {
+     if permitido {
+        switchPedidos.isEnabled = true
+        switchPromociones.isEnabled = true 
+
+        UserDefaults.standard.set(true, forKey: "notificacionesActivas")
+
+   } else {
+       switchNotificaciones.setOn(false, animated: true)
+       switchPedidos.setOn(false, animated: true)
+       switchPromociones.setOn(false, animated: true)
+
+       switchPedidos.isEnabled = false
+       switchPromociones.isEnabled = false
+
+       UserDefaults.standard.set(false, forKey: "notificacionesActivas")
+       UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
+       UserDefaults.standard.set(false, forKey: "notificacionesPromociones")
+
+       }
+
+   }
+
+   private func mostrarAlertaAjustes() {
+      let alerta = UIAlertController(
+          title: "Permiso denegado", 
+          message: "Activa las notificaciones en Ajustes para poder usarlas.",
+          preferredStyle: .alert
+      )
+
+      alerta.addAction(UIAlertAction(title: "Ir a Ajustes", style: .default) { _ in
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+      
+      })
+      
+      present(alerta, animated: true)
+
+   }
+ 
     @objc func cambioPedidos() {
         UserDefaults.standard.set(
             switchPedidos.isOn,
