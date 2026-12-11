@@ -1,3 +1,10 @@
+//
+//  MenuService.swift
+//  galacticapp
+//
+//  Created by Manuel on 27/11/26.
+//
+
 import Foundation
 
 protocol MenuServicing {
@@ -25,6 +32,7 @@ enum MenuServiceError: LocalizedError {
 }
 
 final class RemoteMenuService: MenuServicing {
+
     static let shared = RemoteMenuService()
     private init() {}
 
@@ -34,73 +42,54 @@ final class RemoteMenuService: MenuServicing {
             return
         }
 
-        var request = URLRequest(url: AppConfig.apiBaseURL.appendingPathComponent("menus/actual"))
+        var request = URLRequest(
+            url: AppConfig.apiBaseURL.appendingPathComponent("menus/actual")
+        )
         request.httpMethod = "GET"
         request.setValue(autorizacion, forHTTPHeaderField: "Authorization")
         request.timeoutInterval = 30
 
         URLSession.shared.dataTask(with: request) { datos, respuesta, error in
             DispatchQueue.main.async {
-                if let error = error as NSError? {
-                    if error.domain == NSURLErrorDomain && error.code == NSURLErrorTimedOut {
-                        completion(.failure(MenuServiceError.servidor("La conexión tardó demasiado. Intenta nuevamente.")))
+                if error != nil {
+                    completion(.failure(MenuServiceError.sinConexion))
+                    return
+                }
+
+                guard let http = respuesta as? HTTPURLResponse,
+                      let datos = datos else {
+                    completion(.failure(MenuServiceError.servidor("No se recibió una respuesta válida.")))
+                    return
+                }
+
+                guard http.statusCode == 200 else {
+                    if http.statusCode == 401 || http.statusCode == 403 {
+                        completion(.failure(MenuServiceError.sesionInvalida))
                     } else {
-                        completion(.failure(MenuServiceError.sinConexion))
+                        completion(.failure(MenuServiceError.servidor("No se pudo cargar el menú (\(http.statusCode)).")))
                     }
                     return
                 }
 
-                guard let http = respuesta as? HTTPURLResponse, let datos = datos else {
-                    completion(.failure(MenuServiceError.servidor("No se recibió una respuesta válida del servidor.")))
-                    return
-                }
-
-                switch http.statusCode {
-                case 200:
-                    guard let menu = try? JSONDecoder().decode(MenuSemanal.self, from: datos) else {
-                        completion(.failure(MenuServiceError.servidor("No se pudo interpretar el menú recibido.")))
-                        return
-                    }
-                    let dias = (menu.dias ?? []).sorted { (.fecha ?? "") < (.fecha ?? "") }
-                    let menuOrdenado = MenuSemanal(idMenu: menu.idMenu,
-                                                   fechaInicio: menu.fechaInicio,
-                                                   fechaFin: menu.fechaFin,
-                                                   estado: menu.estado,
-                                                   publicadoEn: menu.publicadoEn,
-                                                   dias: dias)
-                    if dias.isEmpty {
-                        completion(.failure(MenuServiceError.sinMenu))
-                    } else {
-                        completion(.success(menuOrdenado))
-                    }
-                case 204, 404:
+                guard let menu = try? JSONDecoder().decode(MenuSemanal.self, from: datos),
+                      let dias = menu.dias,
+                      !dias.isEmpty else {
                     completion(.failure(MenuServiceError.sinMenu))
-                case 401, 403:
-                    completion(.failure(MenuServiceError.sesionInvalida))
-                default:
-                    completion(.failure(MenuServiceError.servidor(Self.leerMensaje(datos) ?? "No se pudo cargar el menú (código \(http.statusCode)).")))
+                    return
                 }
+
+                let ordenado = MenuSemanal(
+                    idMenu: menu.idMenu,
+                    fechaInicio: menu.fechaInicio,
+                    fechaFin: menu.fechaFin,
+                    estado: menu.estado,
+                    publicadoEn: menu.publicadoEn,
+                    dias: dias.sorted { ($0.fecha ?? "") < ($1.fecha ?? "") }
+                )
+
+                completion(.success(ordenado))
             }
         }.resume()
-    }
-
-    private static func leerMensaje(_ datos: Data?) -> String? {
-        guard let datos = datos, !datos.isEmpty else { return nil }
-        if let json = try? JSONSerialization.jsonObject(with: datos) as? [String: Any] {
-            if let mensaje = json["mensaje"] as? String, !mensaje.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                return mensaje
-            }
-            if let message = json["message"] as? String, !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                return message
-            }
-        }
-        if let texto = String(data: datos, encoding: .utf8) {
-            let limpio = texto.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !limpio.isEmpty, limpio.count <= 200, !limpio.hasPrefix("<") {
-                return limpio
-            }
-        }
-        return nil
     }
 }
 

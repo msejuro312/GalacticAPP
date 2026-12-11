@@ -58,12 +58,8 @@ class LoginViewController: UIViewController {
     }
 
     private func irAlMenu() {
-        let storyboard = UIStoryboard(name: "Menu", bundle: nil)
-        guard let destino = storyboard.instantiateInitialViewController() else {
-            mostrarAlerta(titulo: "Sesión iniciada", mensaje: "El menú aún no esta disponible")
-            return
-        }
-        destino.modalPresentationStyle = .fullScreen
-        present(destino, animated: true)
+        let tabBar = MainTabBarController()
+        tabBar.modalPresentationStyle = .fullScreen
+        present(tabBar, animated: true)
     }
 }
