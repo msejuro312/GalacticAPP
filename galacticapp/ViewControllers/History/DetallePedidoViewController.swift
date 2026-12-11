@@ -27,10 +27,6 @@ class DetallePedidoViewController: UIViewController {
         configurarVista()
     }
     
-    @IBAction func btnVolver(_ sender: UIButton) {
-        dismiss(animated: true)
-    }
-    
     private func configurarVista() {
         guard let pedido else { return }
         

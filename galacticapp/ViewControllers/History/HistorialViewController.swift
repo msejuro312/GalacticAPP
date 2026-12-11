@@ -86,6 +86,7 @@ class HistorialViewController: UIViewController, UITableViewDelegate, UITableVie
            let destino = segue.destination as? DetallePedidoViewController,
            let pedido = sender as? PedidoLocalEntity {
             destino.pedido = pedido
+            destino.hidesBottomBarWhenPushed = true
         }
     }
     
