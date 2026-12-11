@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 struct ClienteDTO: Codable {
     let idCliente: Int
@@ -98,7 +98,7 @@ struct SeleccionPedido {
     }
 
     var diasOrdenados: [MenuDia] {
-        (menu.dias ?? []).sorted { (.fecha ?? "") < (.fecha ?? "") }
+        (menu.dias ?? []).sorted { ($0.fecha ?? "") < ($1.fecha ?? "") }
     }
 
     var seleccionesOrdenadas: [SeleccionDiaPedido] {
@@ -132,7 +132,7 @@ struct SeleccionPedido {
     }
 
     func platoPerteneceADia(_ plato: Plato, dia: MenuDia) -> Bool {
-        let ids = [dia.opcion1?.idPlato, dia.opcion2?.idPlato].compactMap {  }
+        let ids = [dia.opcion1?.idPlato, dia.opcion2?.idPlato].compactMap { $0 }
         return ids.contains(plato.idPlato)
     }
 
@@ -175,10 +175,12 @@ struct SeleccionPedido {
 
     func construirDetalles() -> [DetallePedidoRequest]? {
         if validarParaPedido() != nil { return nil }
-        return seleccionesOrdenadas.map {
-            DetallePedidoRequest(fechaConsumo: .fechaConsumo,
-                                 plato: PlatoRef(idPlato: .plato.idPlato),
-                                 cantidad: 1)
+        return seleccionesOrdenadas.map { item in
+            DetallePedidoRequest(
+                fechaConsumo: item.fechaConsumo,
+                plato: PlatoRef(idPlato: item.plato.idPlato),
+                cantidad: 1
+            )
         }
     }
 

@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 final class PedidoService {
     static let shared = PedidoService()
@@ -127,14 +127,16 @@ final class PedidoService {
         PedidoLocalRepository.shared.eliminarTodos()
 
         for pedido in pedidos {
-            let items = (pedido.detalles ?? []).map {
-                ItemPedido(dia: .diaSemana,
-                           cantidad: .cantidad ?? 1,
-                           nombre: .plato?.nombre ?? "Plato",
-                           subtotal: .subtotal ?? 0)
+            let items = (pedido.detalles ?? []).map { detalle in
+                ItemPedido(
+                    dia: detalle.diaSemana,
+                    cantidad: detalle.cantidad ?? 1,
+                    nombre: detalle.plato?.nombre ?? "Plato",
+                    subtotal: detalle.subtotal ?? 0
+                )
             }
             let datos = try? JSONEncoder().encode(items)
-            let json = datos.flatMap { String(data: , encoding: .utf8) } ?? "[]"
+            let json = datos.flatMap { String(data: $0, encoding: .utf8) } ?? "[]"
 
             PedidoLocalRepository.shared.guardarDesdeServidor(id: pedido.idPedido,
                                                               fecha: textoAFecha(pedido.fechaCreacion),
@@ -197,7 +199,10 @@ final class PedidoService {
             if let detail = json["detail"] as? String, !detail.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 return detail
             }
-            let valores = json.values.compactMap {  as? String }.map { .trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !.isEmpty }
+            let valores = json.values
+                .compactMap { $0 as? String }
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
             if let primero = valores.first {
                 return primero
             }
