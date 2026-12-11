@@ -86,10 +86,12 @@ class RegistroViewController: UIViewController, UIPickerViewDataSource, UIPicker
         
         if clave.count < 6 {
             mostrarAlerta(titulo: "Dato incorrecto", mensaje: "La clave debe tener al menos 6 caracteres")
+            return
         }
         
         if clave != confirmar {
             mostrarAlerta(titulo: "Dato incorrecto", mensaje: "Las claves no coinciden")
+            return
         }
         
         if telefono.count != 9 || Int(telefono) == nil {
@@ -117,11 +119,21 @@ class RegistroViewController: UIViewController, UIPickerViewDataSource, UIPicker
             
             switch resultado {
             case .success:
-                let alerta = UIAlertController(title: "Cuenta creada", message: "Ya puedes ingresar con tu usuario y clave", preferredStyle: .alert)
-                alerta.addAction(UIAlertAction(title: "Aceptar", style: .default) {
-                    _ in self.dismiss(animated: true)
-                })
-                self.present(alerta, animated: true)
+                FirebaseAuthService.shared.registrar(correo: correo, clave: clave, usuario: usuario) { [weak self] resultadoFirebase in
+                    guard let self else { return }
+                    FirebaseAuthService.shared.cerrarSesion()
+                    
+                    var mensaje = "Ya puedes ingresar con tu usuario o correo y tu clave"
+                    if case .failure = resultadoFirebase {
+                        mensaje = "Tu cuenta se creó, pero no se pudo vincular con Firebase. Ingresa con tu usuario y clave"
+                    }
+                    
+                    let alerta = UIAlertController(title: "Cuenta creada", message: mensaje, preferredStyle: .alert)
+                    alerta.addAction(UIAlertAction(title: "Aceptar", style: .default) {
+                        _ in self.dismiss(animated: true)
+                    })
+                    self.present(alerta, animated: true)
+                }
             case .failure(let error):
                 self.mostrarAlerta(titulo: "No se pudo registrar", mensaje: error.localizedDescription)
             }

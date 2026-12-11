@@ -23,9 +23,10 @@ class LoginViewController: UIViewController {
         let clave = txtClave.text ?? ""
         
         if usuario.isEmpty {
-            mostrarAlerta(titulo: "Dato faltante", mensaje: "Ingrese su usuario")
+            mostrarAlerta(titulo: "Dato faltante", mensaje: "Ingrese su usuario o correo")
             return
         }
+        
         if clave.isEmpty {
             mostrarAlerta(titulo: "Dato faltante", mensaje: "Ingrese su clave")
             return
@@ -34,17 +35,51 @@ class LoginViewController: UIViewController {
         sender.isEnabled = false
         indicador.startAnimating()
         
-        AuthService.shared.login(login: usuario, clave: clave) { [weak self] resultado in guard let self else { return }
-            self.indicador.stopAnimating()
-            sender.isEnabled = true
-        
+        if usuario.contains("@") {
+            ingresarConFireBase(correo: usuario, clave: clave, boton: sender)
+        } else {
+            ingresarConBackend(login: usuario, clave: clave, boton: sender)
+        }
+    }
+    
+    private func ingresarConFireBase(correo: String, clave: String, boton: UIButton) {
+        FirebaseAuthService.shared.iniciarSesion(correo: correo, clave: clave) { [weak self] resultado in
+            guard let self else { return }
+            switch resultado {
+            case .success(let login):
+                if login.isEmpty {
+                    self.terminarCarga(boton)
+                    FirebaseAuthService.shared.cerrarSesion()
+                    self.mostrarAlerta(titulo: "No se pudo ingresar", mensaje: "Esta cuenta no tiene un usuario vinculado")
+                    return
+                }
+                self.ingresarConBackend(login: login, clave: clave, boton: boton)
+            case .failure(let error):
+                self.terminarCarga(boton)
+                self.mostrarAlerta(titulo: "No se pudo ingresar", mensaje:
+                                    FirebaseAuthService.shared.mensajeError(error))
+            }
+        }
+    }
+    
+    private func ingresarConBackend(login: String, clave: String, boton: UIButton) {
+        AuthService.shared.login(login: login, clave: clave) { [weak self] resultado in
+            guard let self else { return }
+            self.terminarCarga(boton)
+            
             switch resultado {
             case .success:
                 self.irAlMenu()
             case .failure(let error):
+                FirebaseAuthService.shared.cerrarSesion()
                 self.mostrarAlerta(titulo: "No se pudo ingresar", mensaje: error.localizedDescription)
             }
         }
+    }
+    
+    private func terminarCarga(_ boton: UIButton) {
+        indicador.stopAnimating()
+        boton.isEnabled = true
     }
     
     @IBAction func btnRegistrate(_ sender: UIButton) {

@@ -23,7 +23,6 @@ final class AuthService {
     private let claveLogin = "login"
     private let claveClave = "clave"
     
-    // MARK: - Sesion
     
     var haySesion: Bool {
         KeychainHelper.shared.leer(claveLogin) != nil && KeychainHelper.shared.leer(claveClave) != nil
@@ -39,6 +38,7 @@ final class AuthService {
     func cerrarSesion() {
         KeychainHelper.shared.borrar(claveLogin)
         KeychainHelper.shared.borrar(claveClave)
+        FirebaseAuthService.shared.cerrarSesion()
     }
     
     func login(login: String, clave: String, completion: @escaping (Result<Usuario, AuthError>) -> Void) {
