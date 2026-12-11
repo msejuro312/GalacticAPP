@@ -28,6 +28,7 @@ class FirebaseAuthService {
         Auth.auth().signIn(withEmail: correo, password: clave) { resultado, error in
             if let error {
                 completion(.failure(error))
+                return
             }
             let usuario = resultado?.user.displayName ?? ""
             completion(.success(usuario))
@@ -46,7 +47,7 @@ class FirebaseAuthService {
         case .invalidEmail:
             return "El correo no es válido"
         case .weakPassword:
-            return "La clave es muy dêbil (mínimo 6 caracteres)"
+            return "La clave es muy débil (mínimo 6 caracteres)"
         case .invalidCredential, .wrongPassword, .userNotFound:
             return "Correo o clave incorrectos"
         case .networkError:

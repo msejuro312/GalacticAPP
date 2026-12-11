@@ -178,7 +178,7 @@
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="btnCerrarSesion:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="pNP-fF-lSf"/>
+                                    <action selector="btnCerrarSesion:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="vBr-XI-ODs"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kbP-da-XFH">
@@ -189,7 +189,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="gray" image="bell" catalog="system" title="Notificaciones"/>
                                 <connections>
-                                    <action selector="btnNotificaciones:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="tYg-LE-w5t"/>
+                                    <action selector="btnNotificaciones:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="YOA-y5-6tu"/>
                                     <segue destination="SkX-AS-2aN" kind="show" identifier="irANotificacion" id="XeS-tB-3SR"/>
                                 </connections>
                             </button>
@@ -216,7 +216,7 @@
                                     <color key="baseForegroundColor" systemColor="labelColor"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="btnEditarPerfil:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="xBC-CY-5B8"/>
+                                    <action selector="btnEditarPefil:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="yAt-1H-YhF"/>
                                     <segue destination="m8R-pT-lN0" kind="show" id="JpV-VD-iTj"/>
                                 </connections>
                             </button>
@@ -248,8 +248,15 @@
                     </view>
                     <navigationItem key="navigationItem" id="W4Q-c3-gAT"/>
                     <connections>
-                        <outlet property="btnEditar" destination="GFb-8b-X5N" id="6TW-pg-kSR"/>
-                        <outlet property="imgPerfil" destination="bND-K0-sFG" id="04N-sG-P5X"/>
+                        <outlet property="btnCerrar" destination="DDP-Ha-TiK" id="NN1-qj-XKc"/>
+                        <outlet property="btnEditar" destination="GFb-8b-X5N" id="mFA-cA-VSQ"/>
+                        <outlet property="btnNotificaciones" destination="kbP-da-XFH" id="JkI-zy-QQx"/>
+                        <outlet property="imgPerfil" destination="bND-K0-sFG" id="uoI-h6-hYF"/>
+                        <outlet property="lblCorreoGrande" destination="lug-dy-1Wi" id="RWX-1A-Fh5"/>
+                        <outlet property="lblCorreoValor" destination="0ZV-Xx-7n1" id="die-4v-XPc"/>
+                        <outlet property="lblNombreCompleto" destination="pRf-Lh-bEW" id="op0-FR-DUU"/>
+                        <outlet property="lblNombreValor" destination="UPa-bf-OKq" id="l87-m0-iwo"/>
+                        <outlet property="lblTelefonoValor" destination="Ufb-mf-RGi" id="PJR-4c-OGL"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -621,6 +628,8 @@
                     <navigationItem key="navigationItem" id="w5d-hQ-VPj"/>
                     <connections>
                         <outlet property="Apellidos" destination="RQV-Xx-f9e" id="c5g-Oe-Z9t"/>
+                        <outlet property="btnCancelarEdicion" destination="gIr-JT-TRH" id="rUy-Q0-nyS"/>
+                        <outlet property="btnGuardar" destination="RsR-VV-yvg" id="sPQ-IN-VGB"/>
                         <outlet property="txtCorreo" destination="7u3-zC-2Hi" id="AUE-tQ-Y2U"/>
                         <outlet property="txtDireccion" destination="PrO-1V-Y7N" id="OnM-Ax-8df"/>
                         <outlet property="txtNombres" destination="6Rj-HT-GTo" id="c2a-JX-LR7"/>

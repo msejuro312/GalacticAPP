@@ -37,7 +37,7 @@ class RegistroViewController: UIViewController, UIPickerViewDataSource, UIPicker
         configurarPickerZonas()
         cargarZonas()
         
-        NotificationCenter.default.addObserver(self, selector: #selector(tecladoCambio(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(tecladoCambio(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
 
     }
     
@@ -100,7 +100,7 @@ class RegistroViewController: UIViewController, UIPickerViewDataSource, UIPicker
         }
         
         if direccion.isEmpty {
-            mostrarAlerta(titulo: "Dato faltante", mensaje: "Ingrese su direcciôn")
+            mostrarAlerta(titulo: "Dato faltante", mensaje: "Ingrese su dirección")
             return
         }
         
