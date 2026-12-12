@@ -60,6 +60,9 @@ class EditarPefilViewController: UIViewController, UIPickerViewDataSource, UIPic
         btnGuardar.configuration?.baseForegroundColor = morada
         btnCancelarEdicion.configuration?.baseBackgroundColor = UIColor.white.withAlphaComponent(0.1)
         btnCancelarEdicion.configuration?.baseForegroundColor = crema
+        
+        txtCorreo.isEnabled = false
+        txtCorreo.alpha = 0.6
     }
     
     //cargar datos del perfil

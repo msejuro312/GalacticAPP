@@ -12,8 +12,8 @@ class PerfilViewController: UIViewController {
     @IBOutlet weak var imgPerfil: UIImageView!
     @IBOutlet weak var lblNombreCompleto: UILabel!
     @IBOutlet weak var lblCorreoGrande: UILabel!
-    @IBOutlet weak var lblNombreValor: UILabel!
-    @IBOutlet weak var lblCorreoValor: UILabel!
+    @IBOutlet weak var lblDireccionValor: UILabel!
+    @IBOutlet weak var lblZonaValor: UILabel!
     @IBOutlet weak var lblTelefonoValor: UILabel!
     @IBOutlet weak var btnEditar: UIButton!
     @IBOutlet weak var btnNotificaciones: UIButton!
@@ -57,8 +57,8 @@ class PerfilViewController: UIViewController {
         guard let perfil = perfilRepo.obtenerPerfil() else {
             lblNombreCompleto.text = "Sin datos"
             lblCorreoGrande.text = "-"
-            lblNombreValor.text = "-"
-            lblCorreoValor.text = "-"
+            lblDireccionValor.text = "-"
+            lblZonaValor.text = "-"
             lblTelefonoValor.text = "-"
             return
         }
@@ -67,8 +67,8 @@ class PerfilViewController: UIViewController {
         
         lblNombreCompleto.text = nombre.isEmpty ? "-" : nombre
         lblCorreoGrande.text = valor(perfil.correo)
-        lblNombreValor.text = nombre.isEmpty ? "-" : nombre
-        lblCorreoValor.text = valor(perfil.correo)
+        lblDireccionValor.text = valor(perfil.direccion)
+        lblZonaValor.text = valor(perfil.zona)
         lblTelefonoValor.text = valor(perfil.telefono)
     }
     
