@@ -32,6 +32,9 @@ class NotificacionesViewController: UIViewController {
         switchPedidos.isOn = preferencias.bool(forKey: "notificacionesPedidos")
         switchPromociones.isOn = preferencias
             .bool(forKey: "notificacionesPromociones")
+
+        switchPedidos.isEnabled = switchNotificaciones.isOn
+        switchPromociones.isEnabled = switchNotificaciones.isOn
         
     }
     
@@ -102,14 +105,16 @@ class NotificacionesViewController: UIViewController {
 
             if permitido {
 
+                self.switchPedidos.setOn(true, animated: true)
+                self.switchPromociones.setOn(true, animated: true)
 
                 self.switchPedidos.isEnabled = true
                 self.switchPromociones.isEnabled = true
 
-                UserDefaults.standard.set(
-                    true,
-                    forKey: "notificacionesActivas"
-                )
+                UserDefaults.standard.set(true, forKey: "notificacionesActivas")
+                UserDefaults.standard.set(true, forKey: "notificacionesPedidos")
+                UserDefaults.standard.set(true, forKey: "notificacionesPromociones")
+
 
                 print("Permiso de notificaciones concedido")
 
@@ -118,6 +123,9 @@ class NotificacionesViewController: UIViewController {
                 self.switchNotificaciones.setOn(false, animated: true)
                 self.switchPedidos.setOn(false, animated: true)
                 self.switchPromociones.setOn(false, animated: true)
+
+                self.switchPedidos.isEnabled = false
+                self.switchPromociones = false
 
                 UserDefaults.standard.set(false, forKey: "notificacionesActivas")
                 UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
