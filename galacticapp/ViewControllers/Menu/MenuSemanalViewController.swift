@@ -49,7 +49,7 @@ final class MenuSemanalViewController: UIViewController {
         tableView.backgroundView = nil
         tableView.isOpaque = false
         tableView.separatorStyle = .none
-        tableView.rowHeight = 190
+        tableView.rowHeight = 250
     }
 
     private func configurarEstados() {
@@ -141,15 +141,30 @@ final class MenuSemanalViewController: UIViewController {
     }
     
     private func configurarBotonPedido() {
-        let item = UIBarButtonItem(
-            title: "Armar pedido",
-            style: .done,
-            target: self,
-            action: #selector(armarPedidoTapped)
-        )
-        item.tintColor = .white
+        let verde = UIColor(red: 0.435, green: 0.816, blue: 0.310, alpha: 1)
+        let morado = UIColor(red: 0.12, green: 0.043, blue: 0.169, alpha: 1)
+        
+        var config = UIButton.Configuration.filled()
+        config.title = "Armar pedido"
+        config.baseBackgroundColor = verde
+        config.baseForegroundColor = morado
+        config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { atributos in var nuevo = atributos
+            nuevo.font = .systemFont(ofSize: 14, weight: .bold)
+            return nuevo
+        }
+        
+        let boton = UIButton(configuration: config, primaryAction: UIAction { [weak self] _ in self?.armarPedidoTapped()
+        })
+        
+        let item = UIBarButtonItem(customView: boton)
+        if #available(iOS 26.0, *) {
+            item.hidesSharedBackground = true
+        }
         navigationItem.rightBarButtonItem = item
     }
+    
 
     @objc private func armarPedidoTapped() {
         let storyboard = UIStoryboard(name: "Order", bundle: nil)
@@ -193,7 +208,7 @@ extension MenuSemanalViewController: UITableViewDataSource, UITableViewDelegate 
         cell.onPlatoSeleccionado = { [weak self] plato in
             self?.mostrarDetalle(plato)
         }
-
+        cell.selectionStyle = .none
         return cell
     }
     

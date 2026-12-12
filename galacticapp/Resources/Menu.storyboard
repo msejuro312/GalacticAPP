@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -19,25 +19,25 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DA8-8t-w9O" userLabel="headerView">
-                                <rect key="frame" x="20" y="134" width="353" height="88"/>
+                                <rect key="frame" x="20" y="134" width="353" height="68"/>
                                 <subviews>
-                                    <imageView opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Cy9-VP-xy4" userLabel="logoImageView">
-                                        <rect key="frame" x="0.0" y="16" width="56" height="56"/>
+                                    <imageView opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Logo_Galactica" translatesAutoresizingMaskIntoConstraints="NO" id="Cy9-VP-xy4" userLabel="logoImageView">
+                                        <rect key="frame" x="0.0" y="6" width="56" height="56"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="56" id="cOw-jD-eK6"/>
                                             <constraint firstAttribute="width" constant="56" id="zzc-Go-bhf"/>
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Menú semanal" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jkk-re-FUi" userLabel="titleLabel">
-                                        <rect key="frame" x="68" y="8" width="285" height="21"/>
+                                        <rect key="frame" x="68" y="8" width="285" height="33.666666666666664"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Lunes a viernes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zIC-zV-E6V" userLabel="subtitleLabel">
-                                        <rect key="frame" x="68" y="33" width="285" height="16"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Elige tus platos de lunes a viernes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zIC-zV-E6V" userLabel="subtitleLabel">
+                                        <rect key="frame" x="68" y="45.666666666666657" width="285" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="0.69999999999999996" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
@@ -52,11 +52,11 @@
                                     <constraint firstItem="Cy9-VP-xy4" firstAttribute="centerY" secondItem="DA8-8t-w9O" secondAttribute="centerY" id="WeP-X4-vLY"/>
                                     <constraint firstItem="Jkk-re-FUi" firstAttribute="leading" secondItem="Cy9-VP-xy4" secondAttribute="trailing" constant="12" id="auv-Rx-8QA"/>
                                     <constraint firstAttribute="trailing" secondItem="zIC-zV-E6V" secondAttribute="trailing" id="azo-tK-xVg"/>
-                                    <constraint firstAttribute="height" constant="88" id="b6M-BK-4Iy"/>
+                                    <constraint firstAttribute="height" constant="68" id="b6M-BK-4Iy"/>
                                 </constraints>
                             </view>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="190" estimatedRowHeight="190" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="ld5-Yi-5HD" userLabel="tableView">
-                                <rect key="frame" x="0.0" y="238" width="393" height="546"/>
+                                <rect key="frame" x="0.0" y="218" width="393" height="566"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
@@ -93,27 +93,27 @@
                                                             </collectionViewFlowLayout>
                                                             <cells>
                                                                 <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="OpcionPlatoCell" id="tZT-tZ-91a" userLabel="OpcionPlatoCollectionViewCell" customClass="OpcionPlatoCollectionViewCell" customModule="galacticapp" customModuleProvider="target">
-                                                                    <rect key="frame" x="0.0" y="12.333333333333334" width="148" height="85.333333333333314"/>
+                                                                    <rect key="frame" x="0.0" y="-4.666666666666667" width="148" height="119.33333333333333"/>
                                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                     <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="wqQ-I5-zxo">
-                                                                        <rect key="frame" x="0.0" y="0.0" width="148" height="85.333333333333314"/>
+                                                                        <rect key="frame" x="0.0" y="0.0" width="148" height="119.33333333333333"/>
                                                                         <autoresizingMask key="autoresizingMask"/>
                                                                         <subviews>
                                                                             <imageView opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="yKM-o2-fcP" userLabel="platoImageView">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="148" height="50"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="148" height="84"/>
                                                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                 <constraints>
-                                                                                    <constraint firstAttribute="height" constant="50" id="dfG-5h-jBi"/>
+                                                                                    <constraint firstAttribute="height" constant="84" id="dfG-5h-jBi"/>
                                                                                 </constraints>
                                                                             </imageView>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pollo al horno con quinua" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sgw-QR-3hs" userLabel="nombreLabel">
-                                                                                <rect key="frame" x="0.0" y="54" width="148" height="14.333333333333329"/>
+                                                                                <rect key="frame" x="0.0" y="88" width="148" height="14.333333333333329"/>
                                                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="S/ 14.00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cB-66-Lcb" userLabel="precioLabel">
-                                                                                <rect key="frame" x="0.0" y="70.333333333333329" width="148" height="15"/>
+                                                                                <rect key="frame" x="0.0" y="104.33333333333333" width="148" height="15"/>
                                                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
                                                                                 <color key="textColor" systemColor="systemOrangeColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -261,17 +261,18 @@
         </scene>
     </scenes>
     <resources>
+        <image name="Logo_Galactica" width="256" height="256"/>
         <namedColor name="BrandPurple">
-            <color red="0.17299999999999999" green="0.053999999999999999" blue="0.17899999999999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.17299999296665192" green="0.054000001400709152" blue="0.17900000512599945" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGreenColor">
-            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemOrangeColor">
-            <color red="1" green="0.55294117647058827" blue="0.15686274509803921" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.55294117649999996" blue="0.15686274510000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
