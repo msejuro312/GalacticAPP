@@ -33,6 +33,8 @@ final class MenuSemanalViewController: UIViewController {
             .foregroundColor: UIColor.white
         ]
         
+        configurarBotonPedido()
+        
         
     }
     
@@ -136,6 +138,37 @@ final class MenuSemanalViewController: UIViewController {
         } else {
             estadoLabel.isHidden = true
         }
+    }
+    
+    private func configurarBotonPedido() {
+        let item = UIBarButtonItem(
+            title: "Armar pedido",
+            style: .done,
+            target: self,
+            action: #selector(armarPedidoTapped)
+        )
+        item.tintColor = .white
+        navigationItem.rightBarButtonItem = item
+    }
+
+    @objc private func armarPedidoTapped() {
+        let storyboard = UIStoryboard(name: "Order", bundle: nil)
+        guard let nav = storyboard.instantiateInitialViewController() as? UINavigationController else {
+            return
+        }
+
+        nav.modalPresentationStyle = .fullScreen
+        nav.viewControllers.first?.navigationItem.leftBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .close,
+            target: self,
+            action: #selector(cerrarPedido)
+        )
+
+        present(nav, animated: true)
+    }
+
+    @objc private func cerrarPedido() {
+        dismiss(animated: true)
     }
 }
 
