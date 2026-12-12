@@ -66,10 +66,11 @@ final class RegistroService {
             if let mensaje = json["mensaje"] as? String {
                 return mensaje
             }
-            if let primero = json.values.compactMap({ $0 as? String }).first {
-                return primero
+            let textos = json.sorted { $0.key < $1.key }.compactMap { $0.value as? String }
+            if !textos.isEmpty {
+                return textos.joined(separator: "\n")
             }
         }
-        return "Error del servidor (\(codigo)"
+        return "Error del servidor (\(codigo))"
     }
 }

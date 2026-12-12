@@ -161,16 +161,6 @@
                                 <color key="textColor" systemColor="systemBackgroundColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1X5-Hv-UjS">
-                                <rect key="frame" x="20" y="67" width="87" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="&lt; Volver">
-                                    <color key="baseForegroundColor" red="0.52646111490000003" green="0.96825253730000005" blue="0.1640833159" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="btnVolver:" destination="pMR-OH-Csb" eventType="touchUpInside" id="7UW-Hg-7tv"/>
-                                </connections>
-                            </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="DETALLE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9bM-1e-Sl4">
                                 <rect key="frame" x="20" y="422" width="74" height="22"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
@@ -225,12 +215,10 @@
                             <constraint firstItem="q31-PD-apu" firstAttribute="top" secondItem="9bM-1e-Sl4" secondAttribute="bottom" constant="8" id="4GJ-XB-w2A"/>
                             <constraint firstItem="xAh-mW-zGZ" firstAttribute="trailing" secondItem="b9y-Tx-esW" secondAttribute="trailing" constant="20" id="6zx-s5-cCw"/>
                             <constraint firstItem="i6q-tz-rz2" firstAttribute="top" secondItem="Ohe-T1-pZ8" secondAttribute="bottom" constant="12" id="7Da-dj-X2F"/>
-                            <constraint firstItem="1X5-Hv-UjS" firstAttribute="top" secondItem="xAh-mW-zGZ" secondAttribute="top" constant="8" id="APi-d8-ZRG"/>
                             <constraint firstItem="Ohe-T1-pZ8" firstAttribute="centerX" secondItem="SAj-7Y-S5o" secondAttribute="centerX" id="BDZ-VQ-dBQ"/>
                             <constraint firstItem="ZvH-ea-KzU" firstAttribute="bottom" secondItem="xAh-mW-zGZ" secondAttribute="bottom" constant="16" id="BOc-V3-7rn"/>
                             <constraint firstItem="b9y-Tx-esW" firstAttribute="top" secondItem="xAh-mW-zGZ" secondAttribute="top" constant="8" id="IEc-wb-6IO"/>
                             <constraint firstItem="H34-FC-jL7" firstAttribute="leading" secondItem="xAh-mW-zGZ" secondAttribute="leading" constant="20" id="JeR-ug-jaX"/>
-                            <constraint firstItem="1X5-Hv-UjS" firstAttribute="leading" secondItem="xAh-mW-zGZ" secondAttribute="leading" constant="20" id="OSw-an-tR0"/>
                             <constraint firstItem="OMV-Xr-YTX" firstAttribute="top" secondItem="xAh-mW-zGZ" secondAttribute="top" constant="70" id="OgO-71-KQx"/>
                             <constraint firstItem="q31-PD-apu" firstAttribute="leading" secondItem="xAh-mW-zGZ" secondAttribute="leading" constant="20" id="SAG-gG-gTz"/>
                             <constraint firstItem="ZvH-ea-KzU" firstAttribute="top" secondItem="q31-PD-apu" secondAttribute="bottom" constant="12" id="U5X-eT-eAq"/>
