@@ -25,14 +25,23 @@ final class MenuDiaTableViewCell:
 
         backgroundColor = .clear
         contentView.backgroundColor = .clear
-        cardView.backgroundColor = UIColor(named: "BrandSurface")
-        cardView.layer.cornerRadius = 16
-        cardView.layer.shadowColor = UIColor.black.cgColor
-        cardView.layer.shadowOpacity = 0.12
-        cardView.layer.shadowRadius = 8
-        cardView.layer.shadowOffset = CGSize(width: 0, height: 4)
-        cardView.layer.masksToBounds = false
+        let verde = UIColor(red: 0.435, green: 0.816, blue: 0.310, alpha: 1)
+        let crema = UIColor(red: 0.96, green: 0.98, blue: 0.91, alpha: 1)
 
+        selectionStyle = .none
+        
+        cardView.backgroundColor = UIColor.white.withAlphaComponent(0.08)
+        cardView.layer.cornerRadius = 20
+        cardView.layer.borderWidth = 1
+        cardView.layer.borderColor = UIColor.white.withAlphaComponent(0.15).cgColor
+        cardView.layer.shadowOpacity = 0
+        cardView.layer.masksToBounds = true
+        
+        dayLabel.textColor = verde
+        dayLabel.font = .systemFont(ofSize: 15, weight: .heavy)
+        dateLabel.textColor = crema.withAlphaComponent(0.6)
+        dateLabel.font = .systemFont(ofSize: 13, weight: .regular)
+        
         platosCollectionView.dataSource = self
         platosCollectionView.delegate = self
         platosCollectionView.showsHorizontalScrollIndicator = false
@@ -40,6 +49,8 @@ final class MenuDiaTableViewCell:
         if let layout = platosCollectionView.collectionViewLayout as? UICollectionViewFlowLayout {
             layout.estimatedItemSize = .zero
             layout.itemSize = CGSize(width: 140, height: 100)
+            layout.minimumInteritemSpacing = 12
+            layout.minimumLineSpacing = 12
         }
     }
     
@@ -61,9 +72,7 @@ final class MenuDiaTableViewCell:
     }
 }
 
-extension MenuDiaTableViewCell:
-                                    UICollectionViewDataSource,
-                                    UICollectionViewDelegate {
+extension MenuDiaTableViewCell: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         platos.count
     }
@@ -84,3 +93,11 @@ extension MenuDiaTableViewCell:
     }
 }
                                         
+extension MenuDiaTableViewCell: UICollectionViewDelegateFlowLayout {
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let espacio: CGFloat = 12
+        let ancho = max(100, floor((collectionView.bounds.width - espacio) / 2))
+        return CGSize(width: ancho, height: 150)
+    }
+}
