@@ -86,7 +86,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Aún no tienes pedidos" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BVC-id-xJ2">
-                                <rect key="frame" x="112" y="765" width="169" height="21"/>
+                                <rect key="frame" x="112" y="745" width="169" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
@@ -97,7 +97,7 @@
                         <constraints>
                             <constraint firstItem="lbz-YF-rB4" firstAttribute="top" secondItem="ZVc-wC-sBH" secondAttribute="bottom" constant="4" id="1JC-L2-9aB"/>
                             <constraint firstItem="BVC-id-xJ2" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="3SF-fl-0JL"/>
-                            <constraint firstItem="BVC-id-xJ2" firstAttribute="top" secondItem="X0r-OR-og9" secondAttribute="bottom" constant="60" id="Azg-8y-XNC"/>
+                            <constraint firstItem="BVC-id-xJ2" firstAttribute="top" secondItem="X0r-OR-og9" secondAttribute="bottom" constant="40" id="Azg-8y-XNC"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="X0r-OR-og9" secondAttribute="bottom" constant="79" id="B5M-4x-oyV"/>
                             <constraint firstItem="ZVc-wC-sBH" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="ElR-0S-K7n"/>
                             <constraint firstItem="lbz-YF-rB4" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="Fcf-wy-1IY"/>
