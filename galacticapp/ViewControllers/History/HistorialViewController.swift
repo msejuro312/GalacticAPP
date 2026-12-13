@@ -15,7 +15,10 @@ class HistorialViewController: UIViewController, UITableViewDelegate, UITableVie
         tblPedidos.dataSource = self
         tblPedidos.backgroundColor = .clear
         tblPedidos.separatorStyle = .none
-        
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
         cargarPedidos()
         sincronizarConServidor()
     }
