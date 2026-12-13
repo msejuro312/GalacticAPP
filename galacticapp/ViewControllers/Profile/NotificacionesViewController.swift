@@ -10,7 +10,6 @@ import UserNotifications
 
 class NotificacionesViewController: UIViewController {
     
-    
     @IBOutlet weak var switchNotificaciones: UISwitch!
     @IBOutlet weak var switchPedidos: UISwitch!
     @IBOutlet weak var switchPromociones: UISwitch!
@@ -20,175 +19,144 @@ class NotificacionesViewController: UIViewController {
         
         cargarPreferencias()
         configurarSwitches()
-        
-        //configuración inicial de la pantalla
     }
     
-    //MARK: Cargar preferencias
+    // MARK: Cargar preferencias
     
     func cargarPreferencias() {
-        
         let preferencias = UserDefaults.standard
         
-        switchNotificaciones.isOn =
-        preferencias.bool(forKey: "notificacionesActivas")
-        
-        switchPedidos.isOn =
-        preferencias.bool(forKey: "notificacionesPedidos")
-        
-        switchPromociones.isOn =
-        preferencias.bool(forKey: "notificacionesPromociones")
+        switchNotificaciones.isOn = preferencias.bool(forKey: "notificacionesActivas")
+        switchPedidos.isOn = preferencias.bool(forKey: "notificacionesPedidos")
+        switchPromociones.isOn = preferencias.bool(forKey: "notificacionesPromociones")
         
         switchPedidos.isEnabled = true
         switchPromociones.isEnabled = true
-        
     }
     
-    //MARK: Configurar switches
+    // MARK: Configurar switches
     
     func configurarSwitches() {
         
         switchPedidos.isEnabled = true
         switchPromociones.isEnabled = true
         
-        switchNotificaciones.addTarget(
-                self,
-                action: #selector(cambioNotificaciones),
-                for: .valueChanged
-            )
+        switchNotificaciones.addTarget(self, action: #selector(cambioNotificaciones), for: .valueChanged)
         
-        
-        switchPedidos.addTarget(
-                self,
-                action: #selector(cambioPedidos),
-                for: .valueChanged
-            )
-        
-        switchPromociones.addTarget(
-                self,
-                action: #selector(cambioPromociones),
-                for: .valueChanged
-            )
-        
-        
+        switchPedidos.addTarget(self, action: #selector(cambioPedidos), for: .valueChanged)
+
+        switchPromociones.addTarget(self, action: #selector(cambioPromociones), for: .valueChanged)
     }
     
-    
-    
-    //MARK: Activar notificaciones generales
-    
+    // MARK: Activar notificaciones generales
     
     @objc func cambioNotificaciones() {
-        
-        let activado = switchNotificaciones.isOn
-
-        if activado {
-
-            switchPedidos.setOn(true, animated: true)
-            switchPromociones.setOn(true, animated: true)
-            
-            UserDefaults.standard.set(
-                true,
-                forKey: "notificacionesPedidos"
-            )
-            
-            UserDefaults.standard.set(
-                true,
-                forKey: "notificacionesPromociones"
-            )
-
-        
+        if switchNotificaciones.isOn {
+            pedirPermiso { [weak self] concedido in
+                guard let self else { return }
+                if concedido {
+                    self.guardarTodo(true)
+                    self.mostrarMensaje(titulo: "Notificaciones activadas", mensaje: "Se activaron todas las notificaciones de pedidos, promociones y novedades.")
+                } else {
+                    self.guardarTodo(false)
+                    self.mostrarAvisoPermisoDenegado()
+                }
+            }
         } else {
-            
-            
-            switchPedidos.setOn(false, animated: true)
-            switchPromociones.setOn(false, animated: true)
-            
-            
-            UserDefaults.standard.set(
-                false,
-                forKey: "notificacionesPedidos"
-            )
-            
-            
-            UserDefaults.standard.set(
-                false,
-                forKey: "notificacionesPromociones"
-            )
+            guardarTodo(false)
+            mostrarMensaje(titulo: "Notificaciones desactivadas", mensaje: "Se desactivaron todas las notificaciones.")
         }
-            
-            UserDefaults.standard.set(
-                false,
-                forKey: "notificacionesActivas"
-            )
-        
-        mostrarMensaje(
-            titulo: switchNotificaciones.isOn
-            ? "Notificaciones activadas"
-            : "Notificaciones desactivadas",
-        mensaje: switchNotificaciones.isOn
-            ? "Se activaron todas las notificaciones de pedidos, promociones y novedad."
-            : "Se desactivaron todas las notificaciones."
-            
-        )
     }
-          
-
+    
+    // MARK: Activar o desactivar Pedidos
     
     @objc func cambioPedidos() {
-        
-        let activado = switchPedidos.isOn
-        
-        UserDefaults.standard.set(
-            activado,
-            forKey: "notificacionesPedidos"
-        )
-        
-        switchNotificaciones.setOn(false, animated: true)
-        
-        UserDefaults.standard.set(
-            false,
-            forKey: "notificacionesActivas"
-        )
-        
-        mostrarMensaje(
-            titulo: activado ? "Pedidos activados" : "Pedidos descativados",
-            mensaje: activado
-            ? "Recibirás notificaciones sobre actualizaciones de tus pedidos."
-            : "Ya no recibirás notificaciones sobre tus pedidos."
-        )
-        
-       
+        if switchPedidos.isOn {
+            pedirPermiso { [weak self] concedido in
+                guard let self else { return }
+                if concedido {
+                    UserDefaults.standard.set(true, forKey: "notificacionesPedidos")
+                    self.actualizarEstadoGeneral()
+                    self.mostrarMensaje(titulo: "Pedidos activados", mensaje: "Recibirás notificaciones sobre actualizaciones de tus pedidos.")
+                } else {
+                    self.guardarTodo(false)
+                    self.mostrarAvisoPermisoDenegado()
+                }
+            }
+        } else {
+            UserDefaults.standard.set(false, forKey: "notificacionesPedidos")
+            actualizarEstadoGeneral()
+            mostrarMensaje(titulo: "Pedidos desactivados", mensaje: "Ya no recibirás notificaciones sobre tus pedidos.")
+        }
     }
     
-    //MARK: Activar o desactivar Promociones
+    // MARK: Activar o desactivar Promociones
     
     @objc func cambioPromociones() {
-        
-        let activado = switchPromociones.isOn
-        
-        UserDefaults.standard.set(
-            activado,
-            forKey: "notificacionesPromociones"
-        )
-        
-        switchNotificaciones.setOn(false, animated: true)
-        
-        UserDefaults.standard.set(
-            false,
-            forKey: "notificacionesActivas"
-        )
-        
-        mostrarMensaje(
-            titulo: activado ? "Promociones activadas" : "Promociones descativados",
-            mensaje: activado
-            ? "Recibirás notificaciones sobre promociones y novedades de GalacticAPP."
-            : "Ya no recibirás notificaciones sobre promociones y novedades."
-        )
-        
+        if switchPromociones.isOn {
+            pedirPermiso { [weak self] concedido in
+                guard let self else { return }
+                if concedido {
+                    UserDefaults.standard.set(true, forKey: "notificacionesPromociones")
+                    self.actualizarEstadoGeneral()
+                    self.mostrarMensaje(titulo: "Promociones activadas", mensaje: "Recibirás notificaciones sobre promociones y novedades de GalacticApp.")
+                } else {
+                    self.guardarTodo(false)
+                    self.mostrarAvisoPermisoDenegado()
+                }
+            }
+        } else {
+            UserDefaults.standard.set(false, forKey: "notificacionesPromociones")
+            actualizarEstadoGeneral()
+            mostrarMensaje(titulo: "Promociones desactivadas", mensaje: "Ya no recibirás notificaciones sobre promociones y novedades.")
+        }
     }
     
-  //MARK: Mostrar mensaje
+    // MARK: Permiso de iOS
+    
+    private func pedirPermiso(completion: @escaping (Bool) -> Void) {
+        let centro = UNUserNotificationCenter.current()
+        centro.getNotificationSettings { ajustes in
+            switch ajustes.authorizationStatus {
+            case .authorized, .provisional, .ephemeral:
+                DispatchQueue.main.async { completion(true) }
+            case .notDetermined:
+                centro.requestAuthorization(options: [.alert, .sound, .badge]) { concedido, _ in
+                    DispatchQueue.main.async { completion(concedido) }
+                }
+            default:
+                DispatchQueue.main.async { completion(false) }
+            }
+        }
+    }
+    
+    private func guardarTodo(_ valor: Bool) {
+        switchNotificaciones.setOn(valor, animated: true)
+        switchPedidos.setOn(valor, animated: true)
+        switchPromociones.setOn(valor, animated: true)
+        
+        let preferencias = UserDefaults.standard
+        preferencias.set(valor, forKey: "notificacionesActivas")
+        preferencias.set(valor, forKey: "notificacionesPedidos")
+        preferencias.set(valor, forKey: "notificacionesPromociones")
+    }
+    
+    private func mostrarAvisoPermisoDenegado() {
+        let alerta = UIAlertController(
+            title: "Notificaciones desactivadas en iOS",
+            message: "Para recibir notificaciones, actívalas en Ajustes.",
+            preferredStyle: .alert
+        )
+        alerta.addAction(UIAlertAction(title: "Ahora no", style: .cancel))
+        alerta.addAction(UIAlertAction(title: "Ir a Ajustes", style: .default) { _ in
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                UIApplication.shared.open(url)
+            }
+        })
+        present(alerta, animated: true)
+    }
+    
+    // MARK: Mostrar mensaje
     
     func mostrarMensaje(titulo: String, mensaje: String) {
         
@@ -203,15 +171,11 @@ class NotificacionesViewController: UIViewController {
                 title: "Aceptar",
                 style: .default
         )
-        
      )
         present(alerta, animated: true)
-      
-        
     }
-
-  //MARK: Actualizar switch general
     
+    // MARK: Actualizar switch general
     func actualizarEstadoGeneral() {
         
         let pedidosActivos = switchPedidos.isOn
@@ -228,9 +192,6 @@ class NotificacionesViewController: UIViewController {
             todasActivas,
             forKey: "notificacionesActivas"
         )
-        
     }
-  
-    
 }
     
