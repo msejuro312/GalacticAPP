@@ -54,6 +54,10 @@ class PerfilViewController: UIViewController, PHPickerViewControllerDelegate {
         imgPerfil.layer.cornerRadius = imgPerfil.bounds.width / 2
         imgPerfil.clipsToBounds = true
     }
+    
+    private func obtenerUsuarioActual() -> String? {
+        return KeychainHelper.shared.leer("login")
+    }
 
     @IBAction func btnCambiarFoto(_ sender: UIButton) {
         var configuracion = PHPickerConfiguration()
@@ -65,9 +69,10 @@ class PerfilViewController: UIViewController, PHPickerViewControllerDelegate {
 
         present(selector, animated: true)
     }
+   
+    
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
 
-    func picker(_ picker: PHPickerViewController, didFinishPiching results:
-    [PHPickerResult]) {
         picker.dismiss(animated: true)
 
         guard let resultado = results.first,
@@ -88,14 +93,21 @@ class PerfilViewController: UIViewController, PHPickerViewControllerDelegate {
 }
 
     private func guardarImagenPerfilLocal(_ imagen: UIImage) {
-        guard let datos = imagen.jpegData(compressionQuality: 0.8) else {
+        
+        guard let datos = imagen.jpegData(compressionQuality: 0.8),
+        let usuario = obtenerUsuarioActual() else {
             return
         }
-
+        
+        let nombreArchivo = usuario
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "@", with: "_")
+            .replacingOccurrences(of: ".", with: "_")
+        
         let ruta = FileManager.default.urls(
             for: .documentDirectory,
             in: .userDomainMask
-        )[0].appendingPathComponent("fotoPerfil.jpg")
+        )[0].appendingPathComponent("fotoPerfil_\(nombreArchivo).jpg")
 
         do {
             try datos.write(to: ruta)
@@ -105,12 +117,26 @@ class PerfilViewController: UIViewController, PHPickerViewControllerDelegate {
     }
 
     private func cargarImagenPerfilLocal() {
+        
+        //Limpiar siempre la imagen anterior
+        imgPerfil.image = UIImage(systemName: "person.crop.circle.fill")
+        
+        guard let usuario = obtenerUsuarioActual() else {
+            return
+        }
+        
+        let nombreArchivo = usuario
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "@", with: "_")
+            .replacingOccurrences(of: ".", with: "_")
+        
+        
         let ruta = FileManager.default.urls(
             for: .documentDirectory,
             in: .userDomainMask
-        )[0].appendingPathComponent("fotoPerfil.jpg")
+        )[0].appendingPathComponent("fotoPerfil_\(nombreArchivo).jpg")
 
-        if let imagen = UIImagen(contentsOffFile: ruta.path) {
+        if let imagen = UIImage(contentsOfFile: ruta.path) {
             imgPerfil.image = imagen
         }
     }
